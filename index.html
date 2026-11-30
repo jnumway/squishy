@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>꾹 — 말랑이</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3EFFA; --ink:#2A2440; --soft:#6E6688; --chip:#E6DFF3;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#1B1726; --ink:#EEEAF7; --soft:#A69FBF; --chip:#2C2640; color-scheme:dark;}
+}
+:root[data-theme="dark"]{--bg:#1B1726; --ink:#EEEAF7; --soft:#A69FBF; --chip:#2C2640; color-scheme:dark;}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Jua", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  display:flex; flex-direction:column; overflow:hidden;
+  -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent;
+}
+header{display:flex; justify-content:space-between; align-items:center; gap:8px; padding:16px 16px 0}
+h1{font-size:28px; font-weight:400; margin:0}
+.btns{display:flex; gap:6px}
+button{
+  font:inherit; font-size:14px; color:var(--ink); background:transparent; white-space:nowrap;
+  border:1.5px solid var(--soft); border-radius:999px; padding:6px 11px; cursor:pointer;
+}
+button:focus-visible{outline:2px solid var(--soft); outline-offset:2px}
+main{flex:1; position:relative; min-height:0}
+canvas{position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:pointer; display:block}
+#hap{position:absolute; width:1px; height:1px; overflow:hidden; opacity:0; pointer-events:none}
+.tex{display:flex; justify-content:center; gap:8px; padding:0 16px 12px}
+.tex button{font-size:17px; padding:8px 18px; border-color:transparent; background:var(--chip)}
+.tex button[aria-pressed="true"]{background:var(--ink); color:var(--bg)}
+footer{padding:0 20px 20px; text-align:center}
+#cnt{font-size:44px; line-height:1}
+.hint{font-size:15px; color:var(--soft); margin-top:6px; min-height:1.3em}
+</style>
+</head>
+<body>
+<header>
+  <h1>꾹</h1>
+  <div class="btns">
+    <button id="vib" aria-pressed="true">진동 켜짐</button>
+    <button id="snd" aria-pressed="true">소리 켜짐</button>
+    <button id="fs" aria-pressed="false">전체 화면</button>
+  </div>
+</header>
+<main><canvas id="cv" aria-label="누르면 말랑하게 눌리는 캐릭터"></canvas><label id="hap" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label></main>
+<div class="tex" role="group" aria-label="질감">
+  <button data-t="mallang" aria-pressed="true">말랑</button>
+  <button data-t="jjon" aria-pressed="false">쫀득</button>
+  <button data-t="tang" aria-pressed="false">탱글</button>
+</div>
+<footer>
+  <div id="cnt">0</div>
+  <div class="hint" id="hint">가운데를 꾹 눌러 보세요</div>
+</footer>
+<script>
+(function(){
+  var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+  var W=0,H=0,R=100,cx=0,cy=0,N=64;
+  var d=new Array(N).fill(0), v=new Array(N).fill(0);
+  var press=null, downPos=null, downTime=0, moved=0, longMode=false, longStart=0, lastLongBuzz=0;
+  var taps=[], tickleUntil=0;
+  var squash=0, squashV=0, count=0, soundOn=true, hapOn=true, ac=null, blink=0, lastMove=null;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hint=document.getElementById('hint'), cnt=document.getElementById('cnt'), hapLabel=document.getElementById('hap');
+
+  var TEX={
+    mallang:{name:'말랑',k:0.07,c:0.12,damp:0.86,f:0.18,sig:0.32,depth:1,sq:0.09,rel:0.045,
+      light:{blob:'#A8E6CF',edge:'#2F7D62',face:'#1F3A33',cheek:'#F7B7C8'},
+      dark:{blob:'#2E6B58',edge:'#8FE0BF',face:'#E8FFF6',cheek:'#8A3E5A'},
+      vPress:28,vRel:[14,45,9,60,5]},
+    jjon:{name:'쫀득',k:0.022,c:0.2,damp:0.8,f:0.11,sig:0.46,depth:1.2,sq:0.13,rel:0.018,
+      light:{blob:'#F6F0E4',edge:'#A8946F',face:'#4A3B28',cheek:'#F2B8A8'},
+      dark:{blob:'#5C5346',edge:'#D9C9A8',face:'#FFF7E8',cheek:'#8E4B3E'},
+      vPress:45,vRel:[35]},
+    tang:{name:'탱글',k:0.15,c:0.07,damp:0.93,f:0.26,sig:0.24,depth:0.85,sq:0.06,rel:0.085,
+      light:{blob:'#CDBBF5',edge:'#6B4FC2',face:'#2B1E55',cheek:'#F5A8C8'},
+      dark:{blob:'#5B4A8A',edge:'#C9B6FF',face:'#F3EEFF',cheek:'#A0457A'},
+      vPress:14,vRel:[8,22,8,22,8,22,6]}
+  };
+  var tex='mallang';
+  try{var saved=localStorage.getItem('squishy-tex'); if(saved&&TEX[saved])tex=saved;}catch(e){}
+
+  function isDark(){
+    var t=document.documentElement.getAttribute('data-theme');
+    if(t==='dark')return true; if(t==='light')return false;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function col(){return isDark()?TEX[tex].dark:TEX[tex].light;}
+  function resize(){
+    var r=cv.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+    W=r.width; H=r.height; cv.width=W*dpr; cv.height=H*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    R=Math.min(W,H)*0.32; cx=W/2; cy=H/2;
+  }
+  resize(); window.addEventListener('resize',resize);
+
+  function audio(){ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended')ac.resume(); return ac;}
+  function noise(dur,type,freq,q,gain,pow){
+    var a=audio(), len=Math.floor(a.sampleRate*dur), b=a.createBuffer(1,len,a.sampleRate), c=b.getChannelData(0);
+    for(var i=0;i<len;i++)c[i]=(Math.random()*2-1)*Math.pow(1-i/len,pow);
+    var s=a.createBufferSource(); s.buffer=b;
+    var f=a.createBiquadFilter(); f.type=type; f.frequency.value=freq; f.Q.value=q;
+    var g=a.createGain(); g.gain.value=gain;
+    s.connect(f); f.connect(g); g.connect(a.destination); s.start();
+  }
+  function tone(f0,f1,dur,gain,delay){
+    var a=audio(), t=a.currentTime+(delay||0), o=a.createOscillator(), g=a.createGain();
+    o.type='sine'; o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+    g.gain.setValueAtTime(gain,t); g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+0.02);
+  }
+  function texSound(){
+    if(!soundOn)return;
+    try{
+      if(tex==='mallang')noise(0.18,'bandpass',320+Math.random()*380,3,0.6,2);
+      else if(tex==='jjon')noise(0.32,'lowpass',180+Math.random()*90,1.2,0.9,1.4);
+      else tone(520+Math.random()*160,210,0.16,0.35);
+    }catch(e){}
+  }
+  function giggle(){
+    if(!soundOn)return;
+    try{tone(900,1150,0.07,0.18,0);tone(1000,1250,0.07,0.18,0.1);tone(950,1200,0.08,0.18,0.2);}catch(e){}
+  }
+  function squeeze(){
+    if(!soundOn)return;
+    try{tone(300,180,0.35,0.12);}catch(e){}
+  }
+
+  function tapIOS(){try{hapLabel.click();}catch(e){}}
+  function buzz(p){if(!hapOn)return; if(navigator.vibrate)navigator.vibrate(p); else tapIOS();}
+  function buzzTimer(p){if(hapOn&&navigator.vibrate)navigator.vibrate(p);}
+
+  function pos(e){var r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+  var lines=['말랑','조금 더 세게','좋아요, 그 느낌','오늘 고생 많았어요','천천히 숨 한번 쉬고','계속 눌러도 괜찮아요'];
+
+  cv.addEventListener('pointerdown',function(e){
+    cv.setPointerCapture(e.pointerId);
+    press=pos(e); downPos=press; lastMove=press; downTime=performance.now(); moved=0; longMode=false;
+    count++; cnt.textContent=count;
+    var now=performance.now();
+    taps.push(now); taps=taps.filter(function(t){return now-t<1200;});
+    if(taps.length>=4&&now>tickleUntil){
+      tickleUntil=now+1400; hint.textContent='간지러워! 히히';
+      giggle(); buzz([10,30,10,30,10,30,10]);
+    } else {
+      if(now>tickleUntil&&count%5===0)hint.textContent=lines[Math.floor(Math.random()*lines.length)];
+      texSound(); buzz(TEX[tex].vPress);
+    }
+  });
+  cv.addEventListener('pointermove',function(e){
+    if(!press)return;
+    press=pos(e);
+    moved=Math.max(moved,Math.hypot(press.x-downPos.x,press.y-downPos.y));
+    if(Math.hypot(press.x-lastMove.x,press.y-lastMove.y)>R*0.22){buzz(7);lastMove=press;}
+  });
+  function up(){
+    if(!press)return;
+    var wasLong=longMode;
+    press=null; lastMove=null; longMode=false;
+    if(wasLong){
+      squashV-=0.14; hint.textContent='휴, 살았다';
+      if(soundOn)try{tone(240,520,0.18,0.25);}catch(e){}
+      if(hapOn){if(navigator.vibrate)navigator.vibrate([25,40,15,50,10,60,5]); else tapIOS();}
+    } else {
+      squashV-=TEX[tex].rel;
+      if(hapOn){if(navigator.vibrate)navigator.vibrate(TEX[tex].vRel); else tapIOS();}
+    }
+  }
+  cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
+
+  var texBtns=document.querySelectorAll('.tex button');
+  function setTex(t){
+    tex=t;
+    texBtns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t);});
+    try{localStorage.setItem('squishy-tex',t);}catch(e){}
+  }
+  texBtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      setTex(b.dataset.t);
+      for(var i=0;i<N;i++)v[i]+=Math.sin(i*0.9)*R*0.04;
+      squashV-=0.05; hint.textContent=TEX[tex].name+' 질감이에요';
+      texSound(); buzz(TEX[tex].vPress);
+    });
+  });
+  setTex(tex);
+
+  document.getElementById('snd').addEventListener('click',function(){
+    soundOn=!soundOn; this.textContent=soundOn?'소리 켜짐':'소리 꺼짐'; this.setAttribute('aria-pressed',soundOn);
+  });
+  document.getElementById('vib').addEventListener('click',function(){
+    hapOn=!hapOn; this.textContent=hapOn?'진동 켜짐':'진동 꺼짐'; this.setAttribute('aria-pressed',hapOn);
+    if(hapOn)buzz(20);
+  });
+  var fsBtn=document.getElementById('fs');
+  function isFs(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
+  function fsTip(){hint.textContent='이 기기는 전체 화면을 지원하지 않아요. 공유 → 홈 화면에 추가로 열어 보세요';}
+  function fsSync(){var on=isFs(); fsBtn.textContent=on?'화면 복귀':'전체 화면'; fsBtn.setAttribute('aria-pressed',on); setTimeout(resize,60);}
+  fsBtn.addEventListener('click',function(){
+    var el=document.documentElement;
+    if(isFs()){var ex=document.exitFullscreen||document.webkitExitFullscreen; if(ex)ex.call(document); return;}
+    var req=el.requestFullscreen||el.webkitRequestFullscreen;
+    if(!req){fsTip();return;}
+    try{var p=req.call(el); if(p&&p.catch)p.catch(fsTip);}catch(e){fsTip();}
+  });
+  document.addEventListener('fullscreenchange',fsSync);
+  document.addEventListener('webkitfullscreenchange',fsSync);
+
+  function step(){
+    var T=TEX[tex], now=performance.now(), target=0;
+    if(press&&!longMode&&now-downTime>550&&moved<R*0.18&&now>tickleUntil){
+      longMode=true; longStart=now; lastLongBuzz=now; hint.textContent='으으으…'; squeeze();
+    }
+    if(press){
+      var dx=press.x-cx, dy=press.y-cy, dist=Math.hypot(dx,dy), pa=Math.atan2(dy,dx);
+      var depth=(Math.max(0,Math.min(R*0.5,(R*1.15-dist)*0.55))+R*0.12)*T.depth;
+      if(longMode)depth*=1+Math.min(1,(now-longStart)/1500)*0.5;
+      target=T.sq+(longMode?Math.min(1,(now-longStart)/1500)*0.17:0);
+      for(var i=0;i<N;i++){
+        var a=i/N*Math.PI*2, da=Math.abs(a-pa); if(da>Math.PI)da=2*Math.PI-da;
+        var ind=depth*Math.exp(-(da*da)/(2*T.sig*T.sig));
+        v[i]+=(-ind-d[i])*T.f;
+      }
+      if(longMode&&now-lastLongBuzz>280){buzzTimer(9);lastLongBuzz=now;}
+    }
+    if(now<tickleUntil&&!reduce){
+      for(var t=0;t<4;t++){var ri=Math.floor(Math.random()*N); v[ri]+=(Math.random()-0.5)*R*0.05;}
+    }
+    var damp=reduce?Math.min(T.damp,0.7):T.damp;
+    for(var j=0;j<N;j++){
+      var nb=(d[(j+1)%N]+d[(j-1+N)%N])/2;
+      v[j]+=-d[j]*T.k+(nb-d[j])*T.c; v[j]*=damp;
+    }
+    for(var k=0;k<N;k++)d[k]+=v[k];
+    squashV+=(target-squash)*0.15; squashV*=reduce?0.6:(tex==='tang'?0.88:0.82); squash+=squashV;
+    blink=(blink+1)%240;
+    draw(now); requestAnimationFrame(step);
+  }
+  function pt(i){var a=i/N*Math.PI*2, r=R+d[i]; return{x:cx+Math.cos(a)*r*(1+squash), y:cy+Math.sin(a)*r*(1-squash)};}
+  function draw(now){
+    var C=col();
+    ctx.clearRect(0,0,W,H);
+    ctx.beginPath();
+    var p0=pt(0),p1=pt(1); ctx.moveTo((p0.x+p1.x)/2,(p0.y+p1.y)/2);
+    for(var i=1;i<=N;i++){var a=pt(i%N),b=pt((i+1)%N);ctx.quadraticCurveTo(a.x,a.y,(a.x+b.x)/2,(a.y+b.y)/2);}
+    ctx.closePath(); ctx.fillStyle=C.blob; ctx.fill();
+    ctx.lineWidth=2.5; ctx.strokeStyle=C.edge; ctx.stroke();
+    if(tex==='tang'){
+      ctx.fillStyle=isDark()?'rgba(255,255,255,0.18)':'rgba(255,255,255,0.55)';
+      ctx.beginPath(); ctx.ellipse(cx-R*0.38*(1+squash),cy-R*0.42*(1-squash),R*0.16,R*0.08,-0.6,0,Math.PI*2); ctx.fill();
+    }
+    var u=R/95, fy=cy-8*u+squash*40*u;
+    var state=now<tickleUntil?'tickle':(longMode?'long':(press?'press':'idle'));
+    ctx.fillStyle=C.cheek;
+    var ch=state==='tickle'||state==='long'?1.25:1;
+    [-1,1].forEach(function(s){ctx.beginPath();ctx.ellipse(cx+s*42*u*(1+squash),fy+18*u,12*u*ch,7*u*ch,0,0,Math.PI*2);ctx.fill();});
+    ctx.strokeStyle=C.face; ctx.fillStyle=C.face; ctx.lineWidth=3*u; ctx.lineCap='round'; ctx.lineJoin='round';
+    [-1,1].forEach(function(s){
+      var ex=cx+s*28*u*(1+squash);
+      ctx.beginPath();
+      if(state==='tickle'){ctx.arc(ex,fy+3*u,6*u,1.15*Math.PI,1.85*Math.PI);ctx.stroke();}
+      else if(state==='press'||state==='long'){ctx.moveTo(ex-s*6*u,fy-5*u);ctx.lineTo(ex+s*4*u,fy);ctx.lineTo(ex-s*6*u,fy+5*u);ctx.stroke();}
+      else if(blink<8){ctx.moveTo(ex-6*u,fy);ctx.lineTo(ex+6*u,fy);ctx.stroke();}
+      else{ctx.arc(ex,fy,5*u,0,Math.PI*2);ctx.fill();}
+    });
+    ctx.beginPath();
+    if(state==='tickle'){ctx.ellipse(cx,fy+12*u,10*u,9*u,0,0,Math.PI);ctx.closePath();ctx.fill();}
+    else if(state==='long'){
+      var mx=cx-14*u, my=fy+20*u; ctx.moveTo(mx,my);
+      for(var z=1;z<=6;z++)ctx.lineTo(mx+z*28*u/6,my+(z%2?-3*u:3*u));
+      ctx.stroke();
+    }
+    else if(state==='press'){ctx.ellipse(cx,fy+20*u,7*u,5*u,0,0,Math.PI*2);ctx.stroke();}
+    else{ctx.arc(cx,fy+12*u,8*u,0.15*Math.PI,0.85*Math.PI);ctx.stroke();}
+  }
+  step();
+})();
+</script>
+</body>
+</html>
