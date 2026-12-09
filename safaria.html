@@ -89,8 +89,8 @@ button{font:inherit;color:inherit}
   <div id="hint" class="pnl">드래그해서 돌리고, 휠이나 두 손가락으로 확대해 보세요. 동물을 누르면 따라가요.</div>
 
 <style>
-#card{position:absolute;left:50%;bottom:12px;transform:translate(-50%,140%);width:min(380px,calc(100% - 24px));padding:10px 12px 8px 14px;z-index:7;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-#card.on{transform:translate(-50%,0)}
+#card{position:absolute;left:50%;bottom:12px;transform:translate(-50%,calc(100% + 100px));visibility:hidden;width:min(380px,calc(100% - 24px));padding:10px 12px 8px 14px;z-index:7;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#card.on{transform:translate(-50%,0);visibility:visible}#card:not(.on){transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
 #card h2{margin:0;font-size:21px;line-height:1.1}
 #card .crow{gap:8px}#card .x{margin-left:0;width:34px;height:34px;font-size:19px}
 .ib{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;font-size:17px;color:var(--ink)}.ib:first-of-type{margin-left:auto}.ib.p{background:var(--coral);color:#fff;border-color:transparent}.ib:focus-visible,#cmis:focus-visible{outline:3px solid #7FB6E8;outline-offset:2px}
@@ -145,12 +145,17 @@ button.dc:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(74,68,88,.
   #dexg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#dexp{padding:14px}.stamp{width:56px;height:56px;font-size:13px}
   #brand small{display:none}#brand b{font-size:16px}
   #clock #clabel{display:none}
-  #levels{top:auto;bottom:12px;transform:none;flex-direction:row}
-  #levels button{min-width:46px;padding:8px 6px}
-  #tools{bottom:72px}
+  #levels{left:auto;right:12px;top:auto;bottom:174px;transform:none;flex-direction:column;gap:4px;padding:5px;transition:opacity .2s}
+  #levels button{min-width:44px;padding:7px 6px;font-size:13px}
+  #tools{bottom:12px}
+  body:has(#card.on) #levels{opacity:0;pointer-events:none}
   .tb span{display:none}
   #hint{bottom:auto;top:74px;max-width:calc(100% - 24px)}
-  #card{bottom:66px}
+  #card{bottom:12px}
+  body:has(#card.on) #tools{opacity:0;pointer-events:none}
+  #tools{transition:opacity .2s}
+  body:has(#jcam.on) #toast{top:120px}
+  body:has(#toast.on) #hint{opacity:0}
   #jcam{bottom:auto;top:66px}
 }
 </style>
@@ -1162,7 +1167,7 @@ function tick(){const dt=Math.min(clock.getDelta(),.05);clock.dtv=dt;const t=clo
   const lv=A>15?0:A>5?1:A>1.6?2:3;lvBtns.forEach((b,i)=>b.classList.toggle('on',mode==='orbit'&&i===lv));}
  // labels
  const cn=camera.position.clone().normalize();const vis=clamp((A-5)/4,0,1)*(1-mb);const w=wrap.clientWidth,hh=wrap.clientHeight;
- ZONES.forEach((z,i)=>{const e=zl[i];const fc=z.d.dot(cn);const o=vis*clamp((fc-.3)/.25,0,1);if(o<.02){if(e.style.opacity!=='0')e.style.opacity='0';return;}const lift=z.id==='kili'?3.8:.9;const pp=z.d.clone().multiplyScalar(R+lift).project(camera);e.style.transform='translate('+((pp.x*.5+.5)*w).toFixed(1)+'px,'+((-pp.y*.5+.5)*hh).toFixed(1)+'px) translate(-50%,-50%)';e.style.opacity=o.toFixed(2);});
+ ZONES.forEach((z,i)=>{const e=zl[i];const fc=z.d.dot(cn);const o=vis*clamp((fc-.3)/.25,0,1);if(o<.02){if(e.style.opacity!=='0')e.style.opacity='0';return;}const lift=z.id==='kili'?3.8:.9;const pp=z.d.clone().multiplyScalar(R+lift).project(camera);const sy=(-pp.y*.5+.5)*hh;e.style.transform='translate('+((pp.x*.5+.5)*w).toFixed(1)+'px,'+((-pp.y*.5+.5)*hh).toFixed(1)+'px) translate(-50%,-50%)';const o2=o*clamp((sy-72)/30,0,1)*clamp((hh-sy-80)/30,0,1);e.style.opacity=o2.toFixed(2);});
  // selection
  if(sel){ring.visible=true;ring.position.copy(sel.p).multiplyScalar(R+sel.h+.012);ring.quaternion.setFromUnitVectors(V(0,0,1),sel.p);const sc=sel.H*sel.sp.scale*sel.bs*1.05;ring.scale.setScalar(sc*(1+Math.sin(t*3)*.06)*1.8);
   cstate.textContent=(sel.state==='special'||sel.state==='perch'||sel.state==='run')?sel.sp.special:STATE_LABEL[sel.state];cmood.textContent=sel.state==='sleep'?'졸림':sel.state==='eat'?'배부름':sel.state==='run'||sel.state==='special'?'신남':'기분 좋음';
