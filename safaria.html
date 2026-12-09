@@ -70,6 +70,7 @@ button{font:inherit;color:inherit}
   <div id="labels"></div>
   <div id="top">
     <div id="brand" class="pnl"><small>동물들이 사는 작은 행성</small><b class="jua">사파리아</b></div>
+    <button id="bSnd" class="pnl pill sbtn" type="button" aria-label="소리 끄기" title="소리 끄기"><i class="ti ti-volume" aria-hidden="true"></i></button>
     <div class="sp"></div>
     <div id="hearts" class="pnl pill" title="하트"><i class="ti ti-heart" aria-hidden="true"></i><b class="jua" id="hcount">0</b></div>
     <div id="clock" class="pnl pill"><i class="ti ti-sun" id="cicon" aria-hidden="true"></i><span id="clabel">아침</span><button id="speed" type="button">하루 100초</button></div>
@@ -110,6 +111,12 @@ button{font:inherit;color:inherit}
 .x{margin-left:auto;border:0;background:transparent;font-size:22px;cursor:pointer;width:40px;height:40px;border-radius:10px;color:var(--soft)}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9;transition:opacity .5s}
 #toast{position:absolute;left:50%;top:76px;transform:translate(-50%,-20px);padding:7px 14px;opacity:0;z-index:10;transition:all .3s;font-size:14px;line-height:1.35;text-align:center;width:max-content;max-width:calc(100vw - 24px);border-radius:999px}
+#bSnd{border:0;cursor:pointer;color:var(--ink);font-size:18px;padding:8px 10px}#bSnd:focus-visible,#evtb button:focus-visible{outline:3px solid #7FB6E8;outline-offset:2px}
+#evtb{position:absolute;left:50%;bottom:16px;transform:translate(-50%,calc(100% + 30px));display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;font-size:14px;z-index:9;opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility 0s .35s;width:max-content;max-width:calc(100vw - 24px);border-radius:999px}
+#evtb.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}#evtb>i{color:var(--coral-d);font-size:18px}
+#evtm{flex:1;min-width:0}#evtgo{flex:none;border:0;background:var(--coral);color:#fff;border-radius:999px;padding:7px 12px;font-size:14px;cursor:pointer;white-space:nowrap}#evtx{flex:none;border:0;background:transparent;color:var(--soft);cursor:pointer;font-size:16px;padding:6px;display:grid;place-items:center}
+body:has(#card.on) #evtb{bottom:auto;top:12px}body:has(#jcam.on) #evtb.on{bottom:70px}
+#gazeLbl{position:absolute;transform:translate(-50%,0);color:#FFF4D2;font-size:18px;text-shadow:0 1px 6px rgba(20,16,40,.8);pointer-events:none;opacity:0;transition:opacity .6s;z-index:4;white-space:nowrap}#gazeLbl.on{opacity:1}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #dex{position:absolute;inset:0;display:grid;place-items:center;background:rgba(74,68,88,.28);z-index:12;opacity:0;pointer-events:none;transition:opacity .25s;padding:16px}
 #dex.on{opacity:1;pointer-events:auto}
@@ -138,6 +145,9 @@ button.dc:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(74,68,88,.
 .stamp.fresh{animation:stampIn .55s cubic-bezier(.3,1.6,.5,1) .35s both}
 @keyframes stampIn{0%{transform:rotate(-14deg) scale(2.4);opacity:0}60%{transform:rotate(-14deg) scale(.9);opacity:1}100%{transform:rotate(-14deg) scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.stamp.fresh{animation:none}}
+.bdgx{}
+#dextab{display:flex;gap:4px;margin-top:10px;background:rgba(74,68,88,.06);border-radius:12px;padding:4px}#dextab button{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;border:0;background:transparent;border-radius:9px;padding:8px 6px;font:inherit;font-size:14px;color:var(--soft);cursor:pointer}#dextab button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(74,68,88,.15)}#dextab button:focus-visible{outline:3px solid #7FB6E8;outline-offset:2px}
+#dexg.star{display:block}.smap{width:100%;height:auto;display:block;border-radius:14px}.smap g[role=button]:focus-visible{outline:2px solid #7FB6E8}.sgr{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.sgr .dchip{cursor:default}
 .dempty{grid-column:1/-1;color:var(--soft);font-size:14px;text-align:center;padding:20px 0}
 .bdg{font-style:normal;min-width:18px;height:18px;border-radius:9px;background:var(--heart);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px;margin-left:-2px}
 .note{font-size:12px;color:var(--soft);margin-top:10px}
@@ -152,6 +162,10 @@ button.dc:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(74,68,88,.
   .tb span{display:none}
   #hint{bottom:auto;top:74px;max-width:calc(100% - 24px)}
   #card{bottom:12px}
+  body:has(#card.on) #evtb{top:64px}
+  #brand b{white-space:nowrap}#bSnd{padding:7px 9px;font-size:17px}
+  #evtb{font-size:12.5px;bottom:12px;max-width:calc(100vw - 104px);left:12px;transform:translate(0,calc(100% + 30px))}#evtb.on{transform:none}
+  #clock #clabel{display:none}
   body:has(#card.on) #tools{opacity:0;pointer-events:none}
   #tools{transition:opacity .2s}
   body:has(#jcam.on) #toast{top:120px}
@@ -167,10 +181,13 @@ button.dc:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(74,68,88,.
     <button id="cmis" type="button" aria-expanded="false" aria-controls="cmore"><span id="cobsT">미션 0 / 5</span><span class="mt"><span id="cmisL">목록 보기</span><i class="ti ti-chevron-down" aria-hidden="true"></i></span></button>
     <div id="cmore"><div class="in"><ul id="cml"></ul><p id="cguide"></p></div></div>
   </div>
+  <div id="evtb" class="pnl" role="status"><i class="ti ti-sparkles" aria-hidden="true"></i><span id="evtm"></span><button type="button" id="evtgo" class="jua">보러 가기</button><button type="button" id="evtx" aria-label="알림 닫기"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+  <div id="gazeLbl" class="jua" aria-hidden="true"></div>
   <div id="flash"></div>
   <div id="toast" class="pnl"></div>
   <div id="dex" role="dialog" aria-modal="true" aria-labelledby="dext"><div id="dexp" class="pnl">
     <div class="crow"><h2 class="jua" id="dext">사파리 도감</h2><button class="x" id="dexx" type="button" aria-label="닫기"><i class="ti ti-x"></i></button></div>
+    <div id="dextab" role="tablist" aria-label="도감 종류"><button type="button" role="tab" data-t="ani" class="on" aria-selected="true"><i class="ti ti-paw" aria-hidden="true"></i>동물</button><button type="button" role="tab" data-t="star" aria-selected="false"><i class="ti ti-star" aria-hidden="true"></i>별자리</button></div>
     <div id="dexsum"></div>
     <div id="dexf" role="group" aria-label="구역으로 거르기"></div>
     <div id="dexg"></div>
@@ -837,7 +854,7 @@ pickers.push(jeepPk);
 const SAVEK='pastel-safari-proto-v1';let save={hearts:0,found:{},photo:{},seen:{},pics:{},clear:{},stampNew:{},unread:[]};
 try{const s=JSON.parse(localStorage.getItem(SAVEK)||'null');if(s&&typeof s==='object')save=Object.assign(save,s);}catch(e){}
 function persist(){try{localStorage.setItem(SAVEK,JSON.stringify(save));}catch(e){}}
-['seen','pics','clear','stampNew'].forEach(k=>{if(!save[k]||typeof save[k]!=='object')save[k]={};});if(!Array.isArray(save.unread))save.unread=[];
+['seen','pics','clear','stampNew','spec','titles','cgroup'].forEach(k=>{if(!save[k]||typeof save[k]!=='object')save[k]={};});if(!Array.isArray(save.unread))save.unread=[];
 SPECIES.forEach(s=>{if(!Array.isArray(save.found[s.id]))save.found[s.id]=[false,false,false,false,false];if(save.found[s.id].some(Boolean)||save.photo[s.id])save.seen[s.id]=true;if(!save.clear[s.id]&&save.found[s.id].every(Boolean)&&save.photo[s.id])save.clear[s.id]=true;});
 const SPEEDS=[[1,'하루 10분'],[6,'하루 100초'],[30,'하루 20초']];
 let mode='orbit',mb=0,jeepPhi=0,jeepYaw=0,jeepView=0,jeepPitch=0,jeepZoom=1,jeepSet=1,jeepV=1,jeepWait=0,jeepLastSet=1,jeepIgnore=null,jeepIgT=0;
@@ -860,7 +877,7 @@ $('bJeep').addEventListener('click',()=>{mode==='jeep'?exitJeep():enterJeep();})
 document.querySelectorAll('#jcam [data-v]').forEach(b=>b.addEventListener('click',()=>setJeepView(+b.dataset.v)));
 $('jgo').addEventListener('click',()=>setJeepSpeed(jeepSet>0?0:jeepLastSet));
 $('jrate').addEventListener('click',()=>{const R3=[.5,1,1.7],nx=R3[(R3.indexOf(jeepLastSet)+1)%3];jeepLastSet=nx;if(jeepSet>0)jeepSet=nx;updJeepUI();});
-$('bDex').addEventListener('click',openDex);setTimeout(updDexBadge,0);$('dexx').addEventListener('click',()=>$('dex').classList.remove('on'));
+$('bDex').addEventListener('click',openDex);document.querySelectorAll('#dextab button').forEach(b=>b.addEventListener('click',()=>setDexTab(b.dataset.t)));setTimeout(updDexBadge,0);$('dexx').addEventListener('click',()=>$('dex').classList.remove('on'));
 $('dex').addEventListener('click',e=>{if(e.target.id==='dex')$('dex').classList.remove('on');});
 document.addEventListener('keydown',e=>{if(mode==='jeep'&&e.key===' '&&!e.repeat&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();setJeepSpeed(jeepSet>0?0:jeepLastSet);return;}if(mode==='jeep'&&(e.key==='c'||e.key==='C'||e.key==='ㅊ')&&!e.repeat){setJeepView((jeepView+1)%3);}if(e.key==='Escape'){$('dex').classList.remove('on');if(sel)deselect();}});
 const ZTINT=['#FBEFD3','#E9F2D6','#DCEEF5','#F8E1D6','#E7E4F3','#DCEFE3'];
@@ -871,13 +888,13 @@ function portrait(sp){if(portCache[sp.id])return portCache[sp.id];try{
  const dir=V(.78,.3,.56).normalize(),rad=Math.max(sz.x*.75,sz.y,sz.z*.62)*.62;const dist=rad/Math.tan(THREE.MathUtils.degToRad(14))*1.05;prCam.position.copy(c).addScaledVector(dir,dist);prCam.lookAt(c.x,c.y-sz.y*.04,c.z);
  pr.render(prScene,prCam);portCache[sp.id]=pr.domElement.toDataURL('image/png');prScene.remove(g);g.traverse(o=>{if(o.geometry)o.geometry.dispose();});}catch(e){portCache[sp.id]='';}return portCache[sp.id];}
 function hintOf(s){const z=ZONES[s.zone].name;if(s.fly)return z+' 하늘';if(s.id==='hippo')return z+' · 낮엔 물속';if(s.night)return z+' · 밤에 활발';return z;}
-function checkClear(id){const s=SPECIES.find(x=>x.id===id);if(!save.clear[id]&&save.found[id].every(Boolean)&&save.photo[id]){save.clear[id]=true;save.stampNew[id]=true;save.hearts+=30;setHearts();persist();updDexBadge();setTimeout(()=>toast(s.name+' 도감 클리어! 도장 쾅 · 하트 +30'),1800);}}
+function checkClear(id){const s=SPECIES.find(x=>x.id===id);if(!save.clear[id]&&save.found[id].every(Boolean)&&save.photo[id]){save.clear[id]=true;save.stampNew[id]=true;save.hearts+=30;consAnnounce(id);setHearts();persist();updDexBadge();setTimeout(()=>toast(s.name+' 도감 클리어! 도장 쾅 · 하트 +30'),1800);}}
 function markSeen(a){const id=a.sp.id;if(save.seen[id])return;save.seen[id]=true;if(!save.unread.includes(id))save.unread.push(id);persist();updDexBadge();toast('새 동물 발견! '+a.sp.name+'를 도감에 등록했어요');}
 function updDexBadge(){const n=save.unread.length+Object.keys(save.stampNew).length,el=$('dexbdg');el.textContent=n>9?'9+':String(n);el.style.display=n?'':'none';$('bDex').setAttribute('aria-label',n?'도감, 새 소식 '+n+'개':'도감');}
 function jumpTo(id){const list=animals.filter(a=>a.sp.id===id).sort((p,q)=>(p.baby?1:0)-(q.baby?1:0));if(!list.length)return;const i=(jumpIdx[id]=(jumpIdx[id]===undefined?0:jumpIdx[id]+1))%list.length;const a=list[i];
  $('dex').classList.remove('on');if(mode==='jeep')exitJeep();if(sel||mode==='inspect')deselect();homeAnim=0;flyTo={a};toast(a.sp.name+(list.length>1?' ('+(i+1)+'/'+list.length+')':'')+'에게 가는 중이에요');}
 let flyTo=null;
-function renderDex(){const g=$('dexg');g.textContent='';const N=SPECIES.length;let seen=0,clr=0;SPECIES.forEach(s=>{if(save.seen[s.id])seen++;if(save.clear[s.id])clr++;});
+function renderDex(){if(dexTab==='star')return renderStarTab();$('dexf').style.display='';const g=$('dexg');g.className='';g.textContent='';const N=SPECIES.length;let seen=0,clr=0;SPECIES.forEach(s=>{if(save.seen[s.id])seen++;if(save.clear[s.id])clr++;});
  const b5=BIG5.filter(id=>save.photo[id]).length;$('dexsum').innerHTML='';[['ti-paw','발견',seen+' / '+N],['ti-rosette','클리어',clr+' / '+N],['ti-camera','빅 파이브 사진',b5+' / 5']].forEach(q=>{const p=document.createElement('span');p.className='dstat';p.innerHTML='<i class="ti '+q[0]+'" aria-hidden="true"></i>';p.appendChild(document.createTextNode(q[1]+' '));const bb=document.createElement('b');bb.textContent=q[2];p.appendChild(bb);$('dexsum').appendChild(p);});
  const f=$('dexf');f.textContent='';[[-1,'전체']].concat(ZONES.map((z,i)=>[i,z.name])).forEach(q=>{const c=document.createElement('button');c.type='button';c.className='dchip'+(dexZone===q[0]?' on':'');c.textContent=q[1];c.setAttribute('aria-pressed',dexZone===q[0]);c.onclick=()=>{dexZone=q[0];renderDex();};f.appendChild(c);});
  const o=document.createElement('button');o.type='button';o.className='dchip'+(dexOnly?' on':'');o.innerHTML='<i class="ti ti-eye" aria-hidden="true"></i>';o.appendChild(document.createTextNode('찾은 동물만'));o.setAttribute('aria-pressed',dexOnly);o.onclick=()=>{dexOnly=!dexOnly;renderDex();};f.appendChild(o);
@@ -899,6 +916,149 @@ function renderDex(){const g=$('dexg');g.textContent='';const N=SPECIES.length;l
  if(!shown){const e=document.createElement('p');e.className='dempty';e.textContent=dexOnly?'이 구역에서 아직 찾은 동물이 없어요. 행성을 돌아다니며 동물을 눌러 보세요.':'이 구역에 사는 동물이 없어요.';g.appendChild(e);}
  $('dexnote').textContent='6개 구역에 동물 '+N+'종이 살아요. 동물을 처음 누르면 도감에 등록되고, 행동 5가지와 사진을 모두 모으면 클리어 도장이 찍혀요. 기록은 이 브라우저에만 저장돼요.';}
 function openDex(){dexNew=save.unread.slice();dexFresh=Object.assign({},save.stampNew);renderDex();dexFresh={};$('dex').classList.add('on');setTimeout(()=>{save.unread=[];save.stampNew={};persist();updDexBadge();},50);}
+/* ---------- sound ---------- */
+let AC=null,MG=null,ambW=null,ambR=null,sndT=2,sndOn=save.snd!==false;
+function audioInit(){if(AC){if(AC.state==='suspended')AC.resume();return;}try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){AC=null;return;}
+ MG=AC.createGain();MG.gain.value=sndOn?.75:0;MG.connect(AC.destination);
+ const nb=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;AC._nb=nb;
+ const mk=(type,f,q)=>{const s=AC.createBufferSource();s.buffer=nb;s.loop=true;const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=AC.createGain();g.gain.value=0;s.connect(fl);fl.connect(g);g.connect(MG);s.start();return g;};
+ ambW=mk('lowpass',380,.7);ambR=mk('highpass',1500,.3);}
+['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,audioInit,{passive:true}));
+function setSnd(on){sndOn=on;save.snd=on;persist();if(MG)MG.gain.setTargetAtTime(on?.75:0,AC.currentTime,.05);const b=$('bSnd');b.querySelector('i').className='ti '+(on?'ti-volume':'ti-volume-off');b.setAttribute('aria-label',on?'소리 끄기':'소리 켜기');b.title=on?'소리 끄기':'소리 켜기';}
+function tone(o){if(!AC||!sndOn)return;const t0=AC.currentTime+(o.delay||0),dur=o.dur||.3;const os=AC.createOscillator();os.type=o.type||'sine';os.frequency.setValueAtTime(o.f0,t0);
+ if(o.f2){os.frequency.linearRampToValueAtTime(o.f1,t0+dur*.4);os.frequency.linearRampToValueAtTime(o.f2,t0+dur);}else if(o.f1)os.frequency.exponentialRampToValueAtTime(o.f1,t0+dur);
+ if(o.vib){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=o.vibF||6;lg.gain.value=o.vib;l.connect(lg);lg.connect(os.frequency);l.start(t0);l.stop(t0+dur+.05);}
+ const g=AC.createGain();g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(o.vol||.2,t0+(o.at||.015));g.gain.exponentialRampToValueAtTime(.0008,t0+dur);
+ if(o.filt){const fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=o.filt;os.connect(fl);fl.connect(g);}else os.connect(g);g.connect(MG);os.start(t0);os.stop(t0+dur+.05);}
+function nz(dur,f,vol,delay,q){if(!AC||!sndOn)return;const t0=AC.currentTime+(delay||0);const s=AC.createBufferSource();s.buffer=AC._nb;const fl=AC.createBiquadFilter();fl.type='bandpass';fl.frequency.value=f;fl.Q.value=q||1;const g=AC.createGain();g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.02);g.gain.exponentialRampToValueAtTime(.0008,t0+dur);s.connect(fl);fl.connect(g);g.connect(MG);s.start(t0,Math.random());s.stop(t0+dur+.05);}
+const rep=(n,gap,fn)=>{for(let i=0;i<n;i++)fn(i,i*gap);};
+const CALLS={
+ roar:()=>{tone({type:'sawtooth',f0:150,f1:62,dur:1.4,vol:.32,filt:520,vib:7,vibF:19});nz(1.3,260,.22,0,.8);},
+ chirpCat:()=>rep(2,.22,(i,d)=>tone({f0:1300,f1:1900,dur:.13,vol:.16,delay:d})),
+ laugh:()=>rep(6,.15,(i,d)=>tone({f0:650+i*45,f1:950,dur:.13,vol:.14,delay:d,vib:45,vibF:32})),
+ trumpet:()=>tone({type:'sawtooth',f0:360,f1:760,f2:520,dur:1.0,vol:.22,vib:28,vibF:9,filt:2400}),
+ whinny:()=>rep(3,.2,(i,d)=>tone({type:'square',f0:780-i*40,f1:520,dur:.17,vol:.08,delay:d,filt:1800})),
+ grunt:(f)=>rep(2,.45,(i,d)=>tone({type:'sawtooth',f0:f,f1:f*.75,dur:.34,vol:.28,delay:d,filt:420})),
+ hippo:()=>{rep(3,.3,(i,d)=>tone({type:'sawtooth',f0:95,f1:70,dur:.28,vol:.3,delay:d,filt:350,vib:9,vibF:14}));},
+ snort:()=>{nz(.22,900,.25,0,.7);tone({type:'sawtooth',f0:170,f1:120,dur:.25,vol:.18,filt:600,delay:.25});},
+ groan:()=>tone({type:'sawtooth',f0:190,f1:115,dur:.9,vol:.22,filt:700,vib:16,vibF:11}),
+ hiss:()=>nz(.7,3200,.1,0,.5),
+ hum:()=>tone({f0:96,dur:1.3,vol:.22,vib:3,vibF:4,at:.2}),
+ bleat:()=>tone({type:'sawtooth',f0:540,f1:420,dur:.45,vol:.14,vib:32,vibF:12,filt:1600}),
+ hoot:()=>rep(5,.18,(i,d)=>tone({f0:380+i*110,f1:520+i*130,dur:.16,vol:.16,delay:d})),
+ chest:()=>{rep(7,.09,(i,d)=>nz(.08,170,.45,d,1.2));tone({type:'sawtooth',f0:110,f1:80,dur:.5,vol:.15,filt:300,delay:.7});},
+ bark:()=>rep(2,.28,(i,d)=>tone({type:'square',f0:520,f1:330,dur:.18,vol:.1,delay:d,filt:1400})),
+ meow:()=>tone({f0:900,f1:600,dur:.55,vol:.14,vib:40,vibF:8}),
+ squeak:()=>rep(3,.11,(i,d)=>tone({f0:2300,f1:2900,dur:.07,vol:.1,delay:d})),
+ boom:()=>rep(2,.6,(i,d)=>tone({f0:85,f1:70,dur:.5,vol:.28,delay:d,at:.08})),
+ honk:()=>rep(2,.24,(i,d)=>tone({type:'sawtooth',f0:640,f1:560,dur:.18,vol:.11,delay:d,filt:1600})),
+ clack:()=>rep(3,.12,(i,d)=>nz(.05,1500,.25,d,2)),
+ bugle:()=>rep(2,.45,(i,d)=>tone({type:'sawtooth',f0:880,f1:1120,dur:.4,vol:.12,delay:d,filt:2200,vib:20,vibF:7})),
+ bray:()=>{tone({type:'sawtooth',f0:330,f1:520,dur:.28,vol:.13,filt:1500});tone({type:'sawtooth',f0:300,f1:260,dur:.6,vol:.13,filt:1300,delay:.32,vib:25,vibF:10});},
+ croc:()=>{tone({type:'sawtooth',f0:62,f1:50,dur:1.0,vol:.3,filt:220,vib:5,vibF:16});nz(.6,1800,.08,.2,.5);},
+ pop:()=>tone({f0:1500,f1:2200,dur:.06,vol:.08})};
+const CALLMAP={lion:'roar',leopard:'roar',cheetah:'chirpCat',hyena:'laugh',elephant:'trumpet',zebra:'whinny',gnu:['grunt',130],buffalo:['grunt',95],rhino:'snort',warthog:'snort',hippo:'hippo',camel:'groan',tortoise:'hiss',giraffe:'hum',impala:'bleat',oryx:'bleat',okapi:'bleat',chimp:'hoot',gorilla:'chest',baboon:'bark',lemur:'meow',meerkat:'squeak',fennec:'squeak',ostrich:'boom',flamingo:'honk',vulture:'hiss',pelican:'clack',crane:'bugle',penguin:'bray',croc:'croc',chameleon:'pop'};
+function playCall(id){const c=CALLMAP[id]||'bleat';if(Array.isArray(c))CALLS[c[0]](c[1]);else CALLS[c]();}
+function soundTick(dt,t){if(!AC||!sndOn)return;const near=clamp(1-(A-2)/14,0,1)*(1-0)+mb*.5,night=isNight();
+ ambW.gain.setTargetAtTime((.035+.025*Math.sin(t*.27))*(.5+clamp(A/20,0,1))+.05*rainK,AC.currentTime,.3);ambR.gain.setTargetAtTime(.2*rainK,AC.currentTime,.4);
+ sndT-=dt;if(sndT>0)return;if(rainK>.5){sndT=2;return;}
+ if(!night){if(near>.25){const n=2+Math.floor(Math.random()*3),b=2200+Math.random()*1500;rep(n,.11,(i,d)=>tone({f0:b+(i%2)*400,f1:b+600,dur:.07,vol:.035*near,delay:d}));}sndT=1.8+Math.random()*4;}
+ else{if(near>.15){rep(6,.06,(i,d)=>tone({f0:4400,dur:.035,vol:.022*near,delay:d}));}sndT=.7+Math.random()*1.4;}}
+/* ---------- weather ---------- */
+let rainK=0,rainOn=false,wxT=150+Math.random()*80,bowK=0,bowOn=false;
+const RN=900,rainGeo=new THREE.BufferGeometry(),rainPos=new Float32Array(RN*6);for(let i=0;i<RN;i++){const x=(Math.random()-.5)*12,y=Math.random()*10-4,z=-1.5-Math.random()*7;rainPos.set([x,y,z,x+.06,y-.5,z],i*6);}
+rainGeo.setAttribute('position',new THREE.BufferAttribute(rainPos,3));const rainMat=new THREE.LineBasicMaterial({color:0xB9CDE2,transparent:true,opacity:0,depthWrite:false});const rain=new THREE.LineSegments(rainGeo,rainMat);rain.frustumCulled=false;rain.visible=false;scene.add(rain);
+const bow=new THREE.Group();[0xF4A6A6,0xF6C79A,0xF6E79E,0xB5E2B0,0xA9CBEF,0xC7B5EA].forEach((c,i)=>{const m=new THREE.Mesh(new THREE.TorusGeometry(2.3-i*.11,.055,5,56,Math.PI),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:0,depthWrite:false}));bow.add(m);});bow.visible=false;scene.add(bow);
+function weatherTick(dt){wxT-=dt;if(wxT<=0){if(!rainOn&&!bowOn){rainOn=true;wxT=26;toast('비가 내려요. 그치면 무지개를 찾아보세요');}else if(rainOn){rainOn=false;bowOn=true;wxT=24;placeBow();}else{bowOn=false;wxT=170+Math.random()*120;}}
+ rainK+=((rainOn?1:0)-rainK)*(1-Math.exp(-dt*.6));bowK+=((bowOn?1:0)-bowK)*(1-Math.exp(-dt*.8));
+ rain.visible=rainK>.01;if(rain.visible){rain.position.copy(camera.position);rain.quaternion.copy(camera.quaternion);rainMat.opacity=.75*rainK;const pa=rainGeo.attributes.position.array,fall=dt*9;for(let i=0;i<RN;i++){const o=i*6;pa[o+1]-=fall;pa[o+4]-=fall;if(pa[o+1]<-4){pa[o+1]+=10;pa[o+4]+=10;}}rainGeo.attributes.position.needsUpdate=true;}
+ bow.visible=bowK>.01;if(bow.visible)orientBow();if(bow.visible)bow.children.forEach(m=>m.material.opacity=.55*bowK);}
+function placeBow(){const fwd=V(0,0,-1).applyQuaternion(camera.quaternion);const cn=A>12&&mode==='orbit'?camera.position.clone().normalize():camera.position.clone().addScaledVector(fwd,6).normalize();let P=cn.clone(),best=-1;for(let i=0;i<30;i++){const q=cn.clone().add(V(Math.random()-.5,Math.random()-.5,Math.random()-.5).multiplyScalar(.5)).normalize();if(groundH(q.x,q.y,q.z)>WATER+.05){const s=q.dot(cn);if(s>best){best=s;P=q;}}}
+ bowP=P;orientBow();}
+let bowP=null;function orientBow(){if(!bowP)return;const base=bowP.clone().multiplyScalar(R+.05),fw=camera.position.clone().sub(base).normalize();let up=bowP.clone().addScaledVector(fw,-bowP.dot(fw));if(up.lengthSq()<.04)up=V(0,1,0).applyQuaternion(camera.quaternion).addScaledVector(fw,-1e-9);up.normalize();const right=V(0,0,0).crossVectors(up,fw).normalize();up.crossVectors(fw,right);bow.position.copy(base).addScaledVector(up,-.6);bow.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(right,up,fw));}
+/* ---------- live events ---------- */
+let evt=null,evtT=50;
+function evtJoin(a,label,mul){a.evt=true;a.evtLabel=label;a.spdMul=mul||1;a.timer=99;}
+function evtLeave(a){a.evt=false;a.evtLabel=null;a.spdMul=1;a.crouch=0;if(a.state==='walk'||a.state==='run'){a.state='idle';}a.timer=1+Math.random()*2;}
+function goTo(a,st,tg){a.state=st;a.target=tg;a.timer=99;}
+function pickValid(c,spread,sp,n){for(let i=0;i<(n||30);i++){const t=c.clone().add(V(Math.random()-.5,Math.random()-.5,Math.random()-.5).multiplyScalar(spread)).normalize();if(validAt(t,sp))return t;}return null;}
+const EVENTS={
+ migration:{name:'누 떼 대이동',msg:'사바나에서 누 떼가 대이동을 시작했어요',start(){const g=animals.filter(a=>a.sp.id==='gnu'&&a.state!=='sleep');if(g.length<3)return null;const L=g.find(a=>!a.baby&&!a.leader)||g[0];const c=ZONES[0].d,v=L.p.clone().sub(c);let dest=null;for(let k=1;k>.2&&!dest;k-=.2)dest=pickValid(c.clone().addScaledVector(v,-k).normalize(),.05,L.sp,10);if(!dest||dest.dot(L.p)>.9985)return null;
+   g.forEach(a=>{a._off=a.p.clone().sub(L.p);evtJoin(a,'대이동 중',2.3);});return {list:g,focus:L,dest,T:0};},
+  update(e,dt){e.T+=dt;e.list.forEach(a=>{const tg=e.dest.clone().addScaledVector(a._off,.8).normalize();if(a.state!=='walk'||a.target.dot(tg)<.99999)goTo(a,'walk',tg);});return e.T<30&&e.focus.p.dot(e.dest)<.99996;}},
+ hunt:{name:'사자의 사냥',msg:'사자가 얼룩말 무리를 노리고 있어요',start(){const Ls=animals.filter(a=>a.sp.id==='lion'&&!a.baby&&a.state!=='sleep'),Zs=animals.filter(a=>a.sp.id==='zebra'&&a.state!=='sleep');let best=null,bd=4;Ls.forEach(l=>Zs.forEach(z=>{const d=Math.acos(clamp(l.p.dot(z.p),-1,1))*R;if(d<bd&&d>.8){bd=d;best=[l,z];}}));if(!best)return null;
+   const [l,z]=best,herd=Zs.filter(a=>a.p.dot(z.p)>Math.cos(.12));evtJoin(l,'몰래 다가가는 중',.55);l.crouch=1;herd.forEach(a=>{a.evt=true;a.timer=99;a.evtLabel=null;});return {list:[l].concat(herd),lion:l,prey:z,herd,ph:0,T:0,focus:l};},
+  update(e,dt){e.T+=dt;const l=e.lion,z=e.prey,d=Math.acos(clamp(l.p.dot(z.p),-1,1))*R;
+   if(e.ph===0){goTo(l,'walk',z.p.clone());e.herd.forEach(a=>{if(a.state==='walk'||a.state==='run')a.state='eat';a.timer=99;});if(d<1.5||e.T>10){e.ph=1;e.T=0;l.crouch=0;l.evtLabel='사냥하는 중';l.spdMul=1.05;e.herd.forEach(a=>{a.evtLabel='도망치는 중';a.spdMul=1.25;});playNear(l,'roar');}}
+   else if(e.ph===1){goTo(l,'run',z.p.clone());e.herd.forEach(a=>{const away=a.p.clone().sub(l.p);away.sub(a.p.clone().multiplyScalar(away.dot(a.p)));if(away.lengthSq()<1e-10)away.set(Math.random(),Math.random(),Math.random());const tg=pickValid(a.p.clone().addScaledVector(away.normalize(),.06).normalize(),.02,a.sp,6);if(tg)goTo(a,'run',tg);});if(e.T>6.5){e.ph=2;e.T=0;l.state='idle';l.timer=99;l.evtLabel='숨 고르는 중';}}
+   else if(e.T>4)return false;return true;}},
+ parade:{name:'펭귄 행진',msg:'물가에서 펭귄들이 줄지어 행진해요',start(){const P=animals.filter(a=>a.sp.id==='penguin'&&a.state!=='sleep');if(P.length<3)return null;const L=P[0];let dest=null,bd=9;for(let i=0;i<80;i++){const t=L.p.clone().add(V(Math.random()-.5,Math.random()-.5,Math.random()-.5).multiplyScalar(.2)).normalize();const h=groundH(t.x,t.y,t.z);if(h>WATER+.07&&h<WATER+.16&&validAt(t,L.sp)){const dd=Math.acos(clamp(t.dot(L.p),-1,1))*R;if(dd>1&&dd<bd){bd=dd;dest=t;}}}if(!dest)return null;
+   P.sort((a,b)=>b.p.dot(dest)-a.p.dot(dest));P.forEach(a=>evtJoin(a,'펭귄 행진 중',1.1));return {list:P,dest,focus:P[0],ph:0,T:0};},
+  update(e,dt){e.T+=dt;if(e.ph===0){e.list.forEach((a,i)=>{const tg=i===0?e.dest:e.list[i-1].p.clone().addScaledVector(e.list[i-1].f,-.014).normalize();if(i===0||a.p.dot(e.list[i-1].p)<Math.cos(.012))goTo(a,'walk',tg);else{a.state='idle';a.timer=99;}});if(e.list[0].p.dot(e.dest)>.99997||e.T>32){e.ph=1;e.T=0;e.list.forEach(a=>{a.state='special';a.timer=99;a.evtLabel='배로 미끄러지는 중';});}return true;}return e.T<4.5;}}};
+function playNear(a,c){if(sel===a||a.p.dot(camera.position.clone().normalize())>.995)CALLS[c]();}
+function evtTick(dt){if(evt){const ok=evt.def.update(evt.st,dt);if(!ok)evtEnd();return;}evtT-=dt;if(evtT>0)return;if(isNight()||mode==='jeep'&&false){evtT=20;return;}
+ const keys=Object.keys(EVENTS).sort(()=>Math.random()-.5);for(const k of keys){const st=EVENTS[k].start();if(st){evt={k,def:EVENTS[k],st};evtShow();return;}}evtT=30;}
+function evtShow(){const b=$('evtb');$('evtm').textContent=evt.def.msg;b.classList.add('on');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('on'),9000);}
+function evtEnd(){const e=evt.st,seen=(sel&&e.list.includes(sel))||(mode!=='jeep'&&A<14&&e.focus.p.dot(camera.position.clone().normalize())>Math.cos(.35));e.list.forEach(evtLeave);$('evtb').classList.remove('on');
+ if(seen){save.hearts+=15;save.evSeen=save.evSeen||{};save.evSeen[evt.k]=(save.evSeen[evt.k]||0)+1;setHearts();persist();toast(evt.def.name+'을(를) 끝까지 지켜봤어요! 하트 +15');}evt=null;evtT=100+Math.random()*60;}
+$('evtgo').addEventListener('click',()=>{if(!evt)return;const a=evt.st.focus;$('evtb').classList.remove('on');$('dex').classList.remove('on');if(mode==='jeep')exitJeep();if(sel||mode==='inspect')deselect();homeAnim=0;flyTo={a};});
+$('evtx').addEventListener('click',()=>$('evtb').classList.remove('on'));
+$('bSnd').addEventListener('click',()=>{audioInit();setSnd(!sndOn);});setTimeout(()=>setSnd(sndOn),0);
+
+/* ---------- constellations ---------- */
+const CSHAPE={lion:['quad',{mane:1}],zebra:['quad',{}],gnu:['quad',{horn:1}],impala:['quad',{horn:1,legs:1.2}],elephant:['quad',{trunk:1,legs:1.1}],giraffe:['quad',{neck:1.7,legs:1.3}],leopard:['quad',{tail:'long'}],hippo:['quad',{legs:.6}],croc:['low',{}],flamingo:['bird',{nk:1.2,lg:1.6}],meerkat:['ape',{small:1}],ostrich:['bird',{nk:1.3,lg:1.5}],oryx:['quad',{horn:2}],rhino:['quad',{nose:1,legs:.8}],buffalo:['quad',{horn:1,legs:.9}],cheetah:['quad',{tail:'long',legs:1.2}],gorilla:['ape',{}],chimp:['ape',{}],okapi:['quad',{neck:.5}],hyena:['quad',{tail:'down',slope:1}],warthog:['quad',{tail:'up',legs:.7}],baboon:['ape',{tail:1}],vulture:['bird',{wing:1,nk:.3,lg:.5}],camel:['quad',{neck:.9,hump:1,legs:1.3}],fennec:['quad',{ears:1,legs:.7}],lemur:['ape',{tail:2}],penguin:['bird',{up:1,nk:.2,lg:.3}],tortoise:['shell',{}],pelican:['bird',{beak:1,nk:.6,lg:.6}],crane:['bird',{nk:1,lg:1.4,crown:1}],chameleon:['low',{curl:1}]};
+function cshape(id){const [k,o]=CSHAPE[id]||['quad',{}];const P=[],E=[];const pt=(x,y)=>(P.push([x,y]),P.length-1),ed=(a,b)=>E.push([a,b]);
+ if(k==='quad'){const nk=o.neck||0,lg=o.legs||1,sl=o.slope?.4:0;const sh=pt(1.3,1+sl),hp=pt(-1.3,1-sl*.5),hb=pt(1.9+nk*.3,1.6+nk+sl),ns=pt(2.6+nk*.3,1.4+nk+sl),ff=pt(1.3,1-1.6*lg),hf=pt(-1.3,1-1.6*lg);
+  const tl=o.tail==='up'?pt(-1.9,2.1):o.tail==='long'?pt(-2.8,.5):pt(-2.1,.1);ed(hb,ns);ed(hb,sh);ed(sh,hp);ed(hp,tl);ed(sh,ff);ed(hp,hf);
+  if(o.hump){const h=pt(0,2);E.splice(2,1);ed(sh,h);ed(h,hp);}if(o.horn){const h=pt(1.8+nk*.3,2.4+nk+(o.horn>1?.7:0));ed(hb,h);}if(o.nose){const h=pt(2.9,2.1);ed(ns,h);}if(o.trunk){const h=pt(2.8,0);ed(ns,h);}if(o.ears){const h=pt(1.8,2.7);ed(hb,h);}if(o.mane){const h=pt(1.4,2.2);ed(hb,h);ed(h,sh);}}
+ else if(k==='bird'){const nk=o.nk||1,lg=o.lg||1;if(o.up){const hd=pt(0,2.6),bk=pt(.6,2.5),ch=pt(.2,1.5),bt=pt(0,.2),wl=pt(-.8,1.4),wr=pt(.8,1.2),fl=pt(-.3,-.3),fr=pt(.3,-.3);ed(hd,bk);ed(hd,ch);ed(ch,bt);ed(ch,wl);ed(ch,wr);ed(bt,fl);ed(bt,fr);}
+  else{const bf=pt(.8,1),bb=pt(-.9,.9),nt=pt(1.1,1+nk*1.2),hd=pt(1.5,1.2+nk*1.2),bk=pt(o.beak?2.6:2,1.1+nk*1.2),f1=pt(.1,1-lg*1.6),f2=pt(-.4,1-lg*1.6);ed(bf,bb);ed(bf,nt);ed(nt,hd);ed(hd,bk);ed(bf,f1);ed(bb,f2);if(o.wing){const w1=pt(-.2,2.6),w2=pt(-1.6,2.2);ed(bf,w1);ed(w1,w2);ed(w2,bb);}if(o.crown){const c=pt(1.2,1.8+nk*1.2);ed(hd,c);}}}
+ else if(k==='ape'){const s=o.small?.7:1;const hd=pt(0,2.6*s),nk=pt(0,2*s),hl=pt(-1.2*s,.5*s),hr=pt(1.2*s,.5*s),hp=pt(0,.6*s),fl=pt(-.6*s,-.9*s),fr=pt(.6*s,-.9*s);ed(hd,nk);ed(nk,hl);ed(nk,hr);ed(nk,hp);ed(hp,fl);ed(hp,fr);if(o.tail){const t1=pt(.9,-.2),t2=pt(1.5,o.tail>1?1.4:.4);ed(hp,t1);ed(t1,t2);}}
+ else if(k==='low'){const hd=pt(2.2,.6),sh=pt(1,.7),hp=pt(-1,.7),tl=o.curl?pt(-1.7,0):pt(-2.8,.4),a=pt(1,-.1),b=pt(-1,-.1);ed(hd,sh);ed(sh,hp);ed(hp,tl);ed(sh,a);ed(hp,b);if(o.curl){const c=pt(-1.3,-.4);ed(tl,c);}}
+ else{const a=pt(-1.3,0),b=pt(-.9,.9),c=pt(0,1.2),d=pt(.9,.9),e=pt(1.3,0),hd=pt(1.9,.4),f1=pt(-.8,-.5),f2=pt(.8,-.5);ed(a,b);ed(b,c);ed(c,d);ed(d,e);ed(e,a);ed(e,hd);ed(a,f1);ed(e,f2);}
+ return {P,E};}
+const CONS={},consGroup=new THREE.Group();scene.add(consGroup);
+SPECIES.forEach((s,i)=>{const n=SPECIES.length,y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),th=i*2.39996;const dir=V(Math.cos(th)*r,y*.85,Math.sin(th)*r).normalize();
+ let up=V(0,1,0).addScaledVector(dir,-dir.y);if(up.lengthSq()<.01)up=V(1,0,0);up.normalize();const rt=V(0,0,0).crossVectors(up,dir).normalize();const sh=cshape(s.id),k=4.2,ctr=dir.clone().multiplyScalar(165);
+ const W=sh.P.map(([x,y])=>ctr.clone().addScaledVector(rt,x*k).addScaledVector(up,(y-1)*k));
+ const pg=new THREE.BufferGeometry().setFromPoints(W),pm=new THREE.PointsMaterial({color:0xFFF6D8,size:3,sizeAttenuation:false,transparent:true,opacity:0,depthWrite:false});const pts=new THREE.Points(pg,pm);
+ const lv=[];sh.E.forEach(([a,b])=>{lv.push(W[a],W[b]);});const lg=new THREE.BufferGeometry().setFromPoints(lv),lm=new THREE.LineBasicMaterial({color:0xFFE6A6,transparent:true,opacity:0,depthWrite:false});const ln=new THREE.LineSegments(lg,lm);
+ consGroup.add(pts);consGroup.add(ln);CONS[s.id]={dir,ctr,pts,ln,pm,lm,shape:sh,rev:save.clear[s.id]?1:0};});
+const CGROUPS=[{id:'big5',name:'빅 파이브',ids:BIG5}].concat(ZONES.map((z,i)=>({id:'z'+i,name:z.name,ids:SPECIES.filter(s=>s.zone===i).map(s=>s.id)})));
+CGROUPS.forEach(g=>{const v=[];for(let i=0;i<g.ids.length-1;i++){v.push(CONS[g.ids[i]].ctr,CONS[g.ids[i+1]].ctr);}g.ln=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(v),new THREE.LineBasicMaterial({color:g.id==='big5'?0xF6C77E:0xBFD8F5,transparent:true,opacity:0,depthWrite:false}));consGroup.add(g.ln);});
+const milky=(()=>{const a=new Float32Array(900*3);for(let i=0;i<900;i++){const th=Math.random()*6.283,w=(Math.random()-.5)*.25;const v=V(Math.cos(th),w,Math.sin(th)).applyAxisAngle(V(1,0,0),.6).normalize().multiplyScalar(175);a.set([v.x,v.y,v.z],i*3);}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));const p=new THREE.Points(g,new THREE.PointsMaterial({color:0xE9E4FF,size:1.6,sizeAttenuation:false,transparent:true,opacity:0,depthWrite:false}));consGroup.add(p);return p;})();
+function consLit(id){return !!save.clear[id];}
+let gazeId=null,gazeAim=null,nightOv=0;let ENVN=null;
+function blendNight(k){if(!ENVN){const cur={};for(const q in env)cur[q]=env[q].clone?env[q].clone():env[q];envAt(.8);ENVN={};for(const q in env)ENVN[q]=env[q].clone?env[q].clone():env[q];for(const q in cur){if(env[q].copy)env[q].copy(cur[q]);else env[q]=cur[q];}}for(const key in env){if(env[key].lerp)env[key].lerp(ENVN[key],k);else env[key]=env[key]+(ENVN[key]-env[key])*k;}}
+function starGaze(id){const c=CONS[id],d=c.dir;$('dex').classList.remove('on');if(sel||mode==='inspect')deselect();homeAnim=0;flyTo=null;
+ const m=Math.hypot(d.x,d.z),base=Math.atan2(d.x,d.z),want=Math.cos(.9);let phi=base;if(m>want)phi=base+Math.acos(want/m)*(Math.random()<.5?1:-1);
+ if(mode!=='jeep')enterJeep();jeepPhi=phi;setJeepView(2);jeepZoom=.6;setJeepSpeed(0);gazeId=id;gazeAim=id;c.rev=0;trT=1.6;
+ const nm=SPECIES.find(x=>x.id===id).name;toast((isNight()?'':'잠깐 밤하늘로 바꿨어요. ')+nm+'자리를 올려다봐요 · 재생 버튼으로 밤길 투어를 이어 가요');}
+function gazeLabel(){const el=$('gazeLbl');if(!gazeId||mode!=='jeep'){el.classList.remove('on');return;}const c=CONS[gazeId],pp=c.ctr.clone().project(camera);const vis=pp.z<1&&Math.abs(pp.x)<1.1&&Math.abs(pp.y)<1.1;
+ if(!vis){el.classList.remove('on');return;}const W=cv.clientWidth,H=cv.clientHeight;el.style.left=((pp.x*.5+.5)*W)+'px';el.style.top=((-pp.y*.5+.5)*H+38)+'px';el.textContent=SPECIES.find(x=>x.id===gazeId).name+'자리';el.classList.add('on');}
+function consTick(dt,vis){const all=SPECIES.every(s=>consLit(s.id));SPECIES.forEach(s=>{const c=CONS[s.id],lit=consLit(s.id);c.rev+=((lit?1:0)-c.rev)*(1-Math.exp(-dt*.7));c.pm.opacity=vis*(.3+.7*c.rev);c.pm.size=2.2+1.8*c.rev;c.lm.opacity=vis*.75*c.rev;});
+ CGROUPS.forEach(g=>{const done=g.ids.every(consLit);g.ln.material.opacity=vis*(done?.35:0);});milky.material.opacity=vis*(all?.55:0);}
+function consAnnounce(id){const s=SPECIES.find(x=>x.id===id);setTimeout(()=>toast(isNight()?'밤하늘에 '+s.name+' 별자리가 밝아졌어요':'오늘 밤 '+s.name+' 별자리가 밝아져요'),3600);
+ CGROUPS.forEach(g=>{if(g.ids.includes(id)&&g.ids.every(consLit)&&!save.cgroup[g.id]){save.cgroup[g.id]=true;save.hearts+=40;setHearts();persist();setTimeout(()=>toast(g.name+' 별자리가 완성됐어요! 하트 +40'),5600);}});}
+
+let dexTab='ani';
+function setDexTab(t){dexTab=t;document.querySelectorAll('#dextab button').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});renderDex();}
+function statRow(items){$('dexsum').innerHTML='';items.forEach(q=>{const p=document.createElement('span');p.className='dstat';p.innerHTML='<i class="ti '+q[0]+'" aria-hidden="true"></i>';p.appendChild(document.createTextNode(q[1]+' '));const bb=document.createElement('b');bb.textContent=q[2];p.appendChild(bb);$('dexsum').appendChild(p);});}
+function renderStarTab(){const g=$('dexg');g.textContent='';$('dexf').style.display='none';g.className='star';const lit=SPECIES.filter(s=>consLit(s.id)).length;statRow([['ti-star','밝힌 별자리',lit+' / '+SPECIES.length],['ti-stars','완성한 별자리 묶음',Object.keys(save.cgroup).length+' / '+CGROUPS.length]]);
+ const NS='http://www.w3.org/2000/svg',sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 360 190');sv.setAttribute('class','smap');sv.setAttribute('role','group');sv.setAttribute('aria-label','별자리 지도');
+ const bg=document.createElementNS(NS,'rect');bg.setAttribute('width','360');bg.setAttribute('height','190');bg.setAttribute('rx','14');bg.setAttribute('fill','#2E2A48');sv.appendChild(bg);
+ for(let i=0;i<70;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',(rnd()*360).toFixed(1));c.setAttribute('cy',(rnd()*190).toFixed(1));c.setAttribute('r','.5');c.setAttribute('fill','#8C86B0');sv.appendChild(c);}
+ const pos=id=>{const d=CONS[id].dir;return [(Math.atan2(d.z,d.x)+Math.PI)/(2*Math.PI)*330+15,(1-(Math.asin(d.y)+Math.PI/2)/Math.PI)*150+20];};
+ CGROUPS.forEach(gr=>{if(!gr.ids.every(consLit))return;for(let i=0;i<gr.ids.length-1;i++){const a=pos(gr.ids[i]),b=pos(gr.ids[i+1]);if(Math.abs(a[0]-b[0])>180)continue;const l=document.createElementNS(NS,'line');l.setAttribute('x1',a[0]);l.setAttribute('y1',a[1]);l.setAttribute('x2',b[0]);l.setAttribute('y2',b[1]);l.setAttribute('stroke',gr.id==='big5'?'#F6C77E':'#9FB8E0');l.setAttribute('stroke-width','.6');l.setAttribute('stroke-dasharray','2 2');sv.appendChild(l);}});
+ SPECIES.forEach(s=>{const [cx,cy]=pos(s.id),on=consLit(s.id),sh=CONS[s.id].shape,k=2.6;const gg=document.createElementNS(NS,'g');
+  if(on)sh.E.forEach(([a,b])=>{const l=document.createElementNS(NS,'line');l.setAttribute('x1',cx+sh.P[a][0]*k);l.setAttribute('y1',cy-(sh.P[a][1]-1)*k);l.setAttribute('x2',cx+sh.P[b][0]*k);l.setAttribute('y2',cy-(sh.P[b][1]-1)*k);l.setAttribute('stroke','#FFE6A6');l.setAttribute('stroke-width','.8');gg.appendChild(l);});
+  sh.P.forEach(p=>{const c=document.createElementNS(NS,'circle');c.setAttribute('cx',cx+p[0]*k);c.setAttribute('cy',cy-(p[1]-1)*k);c.setAttribute('r',on?'1.3':'.8');c.setAttribute('fill',on?'#FFF6D8':'#6F6A93');gg.appendChild(c);});
+  if(on){const t=document.createElementNS(NS,'text');t.setAttribute('x',cx);t.setAttribute('y',cy+9);t.setAttribute('text-anchor','middle');t.setAttribute('font-size','6');t.setAttribute('fill','#F4EFFF');t.textContent=s.name;gg.appendChild(t);}
+  if(save.seen[s.id]){gg.setAttribute('tabindex','0');gg.setAttribute('role','button');gg.setAttribute('aria-label',s.name+' 별자리'+(on?', 밝혀짐. 누르면 지프에서 이 별자리를 올려다봐요':', 아직 어두움. 누르면 '+s.name+'에게 가요'));gg.style.cursor='pointer';const act=()=>on?starGaze(s.id):jumpTo(s.id);gg.addEventListener('click',act);gg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act();}});}
+  else{gg.setAttribute('aria-hidden','true');}sv.appendChild(gg);});
+ g.appendChild(sv);const lg=document.createElement('div');lg.className='sgr';CGROUPS.forEach(gr=>{const n=gr.ids.filter(consLit).length,ch=document.createElement('span');ch.className='dchip'+(n===gr.ids.length?' on':'');ch.textContent=gr.name+' '+n+'/'+gr.ids.length;lg.appendChild(ch);});g.appendChild(lg);
+ $('dexnote').textContent='동물 도감을 클리어하면 밤하늘에 그 동물 별자리가 밝아져요. 밝힌 별자리를 누르면 지프 뒤에 서서 그 별자리를 올려다봐요. 별자리 묶음을 모두 밝히면 특별한 선이 이어지고, 31개를 다 밝히면 은하수가 흘러요.';}
+
 const card=$('card');
 let insp=null,iPitch=.32,iDist=1,iBase=1,trT=0,hideT=0;const iRef=V(1,0,0),pos3=V(0,0,0),q3=new THREE.Quaternion();
 function inspSize(){return insp&&insp.a?insp.a.H*insp.a.sp.scale*insp.a.bs:.4;}
@@ -906,7 +1066,7 @@ function inspTarget(){if(insp&&insp.a){const a=insp.a;return {p:a.p,f:a.f,pos:a.
 function frontRef(){const T=inspTarget();const side=T.p.clone().cross(T.f);iRef.copy(T.f).multiplyScalar(.75).addScaledVector(side,.66).normalize();}
 function startInspect(a){if(mode==='jeep')exitJeep();insp={a};mode='inspect';trT=1.3;iBase=inspSize()*3.2;iDist=iBase;iPitch=.32;
  const T=inspTarget();const d=camera.position.clone().sub(T.pos);d.sub(T.p.clone().multiplyScalar(d.dot(T.p)));if(d.lengthSq()<1e-6)frontRef();else iRef.copy(d.normalize());idle=0;vx=vy=0;hideT=0;$('hint').classList.add('off');card.classList.add('on');}
-function select(a){sel=a;follow=true;startInspect(a);markSeen(a);$('cname').textContent=a.sp.name+(a.baby?' (아기)':'');$('cguide').textContent=a.sp.guide;
+function select(a){sel=a;follow=true;startInspect(a);markSeen(a);a._ls=null;setTimeout(()=>{if(sel===a)playCall(a.sp.id);},350);$('cname').textContent=a.sp.name+(a.baby?' (아기)':'');$('cguide').textContent=a.sp.guide;
  $('cobs').style.display='';$('cmis').style.display='';$('cmore').classList.toggle('open',misOpen);misSig='';$('cphoto').innerHTML='<i class="ti ti-camera" aria-hidden="true"></i>';$('cphoto').setAttribute('aria-label','사진 찍기');$('cphoto').title='사진 찍기';}
 function inspectJeep(){sel=null;follow=false;startInspect(null);$('cname').textContent='사파리 지프';$('cstate').textContent='달리는 중';$('cguide').textContent='사파리 도로를 따라 행성을 한 바퀴 돌아요. 타면 지프 뒤에서 풍경을 구경할 수 있어요.';
  $('cobs').style.display='none';$('cmis').style.display='none';$('cmore').classList.add('open');$('cml').textContent='';$('cphoto').innerHTML='<i class="ti ti-car" aria-hidden="true"></i>';$('cphoto').setAttribute('aria-label','지프 타기');$('cphoto').title='지프 타기';}
@@ -931,7 +1091,7 @@ function rotateBy(dx,dy){const {u,r}=camAxes();const k=.0032*Math.min(1,A/12)+.0
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===1){down={x:e.clientX,y:e.clientY,t:performance.now()};moved=false;}if(pts.size===2){const [a,b]=[...pts.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y);moved=true;}vx=vy=0;idle=0;homeAnim=0;flyTo=null;wrap.classList.add('grab');});
 cv.addEventListener('pointermove',e=>{const pr=pts.get(e.pointerId);if(!pr)return;const dx=e.clientX-pr.x,dy=e.clientY-pr.y;pr.x=e.clientX;pr.y=e.clientY;idle=0;
  if(pts.size===1){if(!moved&&down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>6){moved=true;$('hint').classList.add('off');}if(!moved)return;
-  if(mode==='jeep'){if(jeepView){const k=Math.min(1,jeepZoom);jeepYaw=clamp(jeepYaw-dx*.006*k,-2.9,2.9);jeepPitch=clamp(jeepPitch+dy*.005*k,-.7,.5);}else jeepYaw=clamp(jeepYaw-dx*.006,-2.6,2.6);return;}if(mode==='inspect'&&insp){iRef.applyAxisAngle(inspTarget().p,-dx*.009);iPitch=clamp(iPitch+dy*.006,.06,1.25);return;}rotateBy(dx,dy);vx=dx;vy=dy;}
+  if(mode==='jeep'){if(jeepView){const k=Math.min(1,jeepZoom);jeepYaw=clamp(jeepYaw-dx*.006*k,-2.9,2.9);jeepPitch=clamp(jeepPitch+dy*.005*k,-1.35,.5);}else jeepYaw=clamp(jeepYaw-dx*.006,-2.6,2.6);return;}if(mode==='inspect'&&insp){iRef.applyAxisAngle(inspTarget().p,-dx*.009);iPitch=clamp(iPitch+dy*.006,.06,1.25);return;}rotateBy(dx,dy);vx=dx;vy=dy;}
  else if(pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch>0)zoomBy(pinch/d);pinch=d;}});
 function endPtr(e){const had=pts.has(e.pointerId);pts.delete(e.pointerId);if(pts.size<2)pinch=0;if(pts.size===0)wrap.classList.remove('grab');if(had&&!moved&&down&&performance.now()-down.t<450&&pts.size===0)tap(e);if(pts.size===0)down=null;}
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);if(pts.size===0){down=null;wrap.classList.remove('grab');}});
@@ -946,7 +1106,7 @@ function updJeepUI(){const g=$('jgo'),st=jeepSet===0;g.classList.toggle('stop',s
 function setJeepSpeed(v){if(v>0)jeepLastSet=v;jeepSet=v;updJeepUI();}
 function setJeepView(v){jeepView=v;jeepZoom=1;jeepParts(v);jeepYaw=0;jeepPitch=0;if(mode==='jeep')trT=1.0;document.querySelectorAll('#jcam [data-v]').forEach(b=>b.classList.toggle('on',+b.dataset.v===v));}
 function enterJeep(){deselect();mode='jeep';trT=1.3;jeepYaw=0;jeepPitch=0;jeepZoom=1;jeepParts(jeepView);$('jcam').classList.add('on');$('bJeep').classList.add('hot');$('bJeep').querySelector('span').textContent='지프에서 내리기';$('hint').classList.add('off');toast('사파리 도로를 따라 출발해요. 아래 버튼으로 시점과 속도를 바꿀 수 있어요.');}
-function exitJeep(){if(mode!=='jeep')return;mode='orbit';trT=1.3;$('jcam').classList.remove('on');setJeepSpeed(1);jeepParts(0);const p=V(Math.sin(jeepPhi),0,Math.cos(jeepPhi));qCam.copy(lookQ(p,V(0,1,0)));At=2.6;$('bJeep').classList.remove('hot');$('bJeep').querySelector('span').textContent='지프 투어';}
+function exitJeep(){if(mode!=='jeep')return;gazeId=null;mode='orbit';trT=1.3;$('jcam').classList.remove('on');setJeepSpeed(1);jeepParts(0);const p=V(Math.sin(jeepPhi),0,Math.cos(jeepPhi));qCam.copy(lookQ(p,V(0,1,0)));At=2.6;$('bJeep').classList.remove('hot');$('bJeep').querySelector('span').textContent='지프 투어';}
 
 /* ---------- environment by time ---------- */
 const KF=[ // t, sunCol, sunI, sky, gnd, hemiI, bgTop, bgBot, night
@@ -977,7 +1137,7 @@ function nextState(a){const sp=a.sp,night=isNight(),Ld=a.leader;if(night&&!sp.ni
  else if(sp.run){a.state='idle';a.timer=2;}
  else{a.state='special';a.timer=3.4;}}
 const _t1=V(0,0,0),_t2=V(0,0,0),_sep=V(0,0,0),_bx=new THREE.Matrix4();
-function moveAnimal(a,dt){const run=a.state==='run';const spd=a.sp.speed*(run?(a.sp.run||3):1)*(a.baby?1.35:1);a.curSpd=spd;const p=a.p,f=a.f;
+function moveAnimal(a,dt){const run=a.state==='run';const spd=a.sp.speed*(run?(a.sp.run||3):1)*(a.baby?1.35:1)*(a.spdMul||1);a.curSpd=spd;const p=a.p,f=a.f;
  _t1.copy(a.target).sub(_t2.copy(p).multiplyScalar(a.target.dot(p)));if(_t1.lengthSq()>1e-8){_t1.normalize();if(a.state!=='climbto')for(const b of animals){if(b===a||b.sp.fly)continue;const d=p.dot(b.p);if(d<.9982)continue;const dist=Math.acos(Math.min(1,d))*R,minD=(a.rad+b.rad)*1.8+.04;if(dist<minD&&dist>1e-5){_sep.copy(p).sub(b.p);_sep.sub(_t2.copy(p).multiplyScalar(_sep.dot(p)));if(_sep.lengthSq()>1e-12)_t1.addScaledVector(_sep.normalize(),(1-dist/minD)*1.6);}}_t1.normalize();const s=p.dot(_t2.copy(f).cross(_t1)),c=f.dot(_t1);const yaw=clamp(Math.atan2(s,c),-1.6*dt,1.6*dt);const pf=_t2.copy(p).cross(f);f.multiplyScalar(Math.cos(yaw)).addScaledVector(pf,Math.sin(yaw)).normalize();}
  const ang=spd*dt/R;const np=p.clone().multiplyScalar(Math.cos(ang)).addScaledVector(f,Math.sin(ang)).normalize();
  if(!validAt(np,a.sp)&&validAt(p,a.sp)){a.state='idle';a.timer=.8;f.negate();pickTarget(a);return;}
@@ -1083,6 +1243,7 @@ function animate(a,dt,t){const P=a.P,s=a.state,k=K6(dt),sp=a.sp.id;const walking
   ud.foot.rotation.z=ud.sty==='bird'?-tot*.6-lf*.7:-tot-lf*(ud.sty==='pillar'?.18:ud.sty==='ape'?.35:ud.ankle?.25:0);}
  if(P.head&&sp!=='giraffe'){P.head.rotation.z+=(hz+(P.headBase||0)-P.head.rotation.z)*k;P.head.rotation.y+=(hy-P.head.rotation.y)*k;}
  if(P.anim)P.anim(a,dt,t,s,k,sk,walking);
+ a.crK=(a.crK||0)+((a.crouch?1:0)-(a.crK||0))*K6(dt*.8);if(a.crK>.01){a.model.position.y-=(P.legH||1)*.28*a.crK*a.sp.scale*a.bs;if(P.head)P.head.rotation.z-=.25*a.crK;}
 }
 const _X=V(0,0,0),_Z=V(0,0,0);let lastShad=true,camLift=0;
 function placeAnimal(a,vis){if(a.sp.fly){a.g.position.copy(a.p).multiplyScalar(R+a.h);_X.copy(a.f).sub(_Z.copy(a.p).multiplyScalar(a.f.dot(a.p))).normalize();_Z.copy(_X).cross(a.p);_bx.makeBasis(_X,a.p,_Z);a.g.quaternion.setFromRotationMatrix(_bx);return;}const g=groundH(a.p.x,a.p.y,a.p.z)-.004;let h=a.sp.hab==='deep'?Math.max(g,WATER-1.15*a.sp.scale*a.bs):a.sp.hab==='shore'?Math.max(g,WATER-.32*a.sp.scale):a.sp.float?Math.max(g,WATER-.48*a.sp.scale*a.bs):g;if(a.tree&&a.perchK>.001)h+=(a.tree.top-h)*sm(Math.min(1,a.perchK));a.h=h;
@@ -1110,7 +1271,8 @@ function camLens(n,fv){if(camera.near!==n||Math.abs(camera.fov-fv)>.01){camera.n
 function jeepPose(){if(jeepView){camLens(jeepView===1?.012:.02,(jeepView===1?66:56)*jeepZoom);
   jeep.updateMatrixWorld(true);const s=.26,E=jeepView===1?V(.07*s,1.0*s,.24*s):V(-.7*s,1.78*s,.1*s);const pos=E.applyMatrix4(jeep.matrixWorld);
   const p=pos.clone().normalize(),f=V(1,0,0).transformDirection(jeep.matrixWorld);f.addScaledVector(p,-f.dot(p)).normalize();const side=p.clone().cross(f);
-  const L=f.clone().multiplyScalar(Math.cos(jeepYaw)).addScaledVector(side,Math.sin(jeepYaw));const dip=Math.acos(Math.min(1,(R+.15)/pos.length())),pt=(jeepView===1?-.06:-.05)-dip*Math.max(0,1-jeepZoom)*(jeepView===1?.32:.65);const D=L.clone().multiplyScalar(Math.cos(jeepPitch+pt)).addScaledVector(p,Math.sin(pt-jeepPitch));
+  const L=f.clone().multiplyScalar(Math.cos(jeepYaw)).addScaledVector(side,Math.sin(jeepYaw));const dip=Math.acos(Math.min(1,(R+.15)/pos.length())),pt=(jeepView===1?-.06:-.05)-dip*Math.max(0,1-jeepZoom)*(jeepView===1?.32:.65);if(gazeAim&&jeepView===2){const T=CONS[gazeAim].ctr.clone().sub(pos).normalize(),e=Math.asin(clamp(T.dot(p),-1,1)),H=T.clone().addScaledVector(p,-T.dot(p));jeepYaw=Math.atan2(H.dot(side),H.dot(f));jeepPitch=clamp(pt-e,-1.35,.5);gazeAim=null;}
+  const D=L.clone().multiplyScalar(Math.cos(pt-jeepPitch)).addScaledVector(p,Math.sin(pt-jeepPitch));
   rig.position.copy(pos);rig.up.copy(p);rig.lookAt(pos.clone().add(D));pos2.copy(pos);q2.copy(rig.quaternion);return;}
  camLens(.04,40);const p=V(Math.sin(jeepPhi),0,Math.cos(jeepPhi)),f=V(Math.cos(jeepPhi),0,-Math.sin(jeepPhi));const jp=jeep.position;const side=p.clone().cross(f);const L=f.clone().multiplyScalar(Math.cos(jeepYaw)).addScaledVector(side,Math.sin(jeepYaw));
  const pos=jp.clone().addScaledVector(L,-1.35*jeepZoom).addScaledVector(p,.62*Math.pow(jeepZoom,.85));const pl=pos.length(),pn=pos.clone().divideScalar(pl),gh=R+Math.max(WATER,heightAt(pn.x,pn.y,pn.z))+.15;if(pl<gh)pos.multiplyScalar(gh/pl);
@@ -1132,7 +1294,7 @@ function inspectPose(dt){const T=inspTarget(),up=T.p;iRef.sub(up.clone().multipl
  rig.position.copy(pos);rig.up.copy(up);rig.lookAt(T.pos);rig.rotateX(-Math.atan(aimNdc*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))));pos3.copy(pos);q3.copy(rig.quaternion);
  const {n}=camAxes();qCam.premultiply(new THREE.Quaternion().slerp(new THREE.Quaternion().setFromUnitVectors(n,up),1-Math.exp(-dt*3))).normalize();}
 function tick(){const dt=Math.min(clock.getDelta(),.05);clock.dtv=dt;const t=clock.elapsedTime;frame++;
- dayT=(dayT+dt*SPEEDS[speedI][0]/600)%1;envAt(dayT);
+ dayT=(dayT+dt*SPEEDS[speedI][0]/600)%1;envAt(dayT);nightOv+=(((gazeId&&mode==='jeep')?1:0)-nightOv)*(1-Math.exp(-dt*1.2));if(nightOv>.002)blendNight(nightOv);
  // input inertia & auto
  idle+=dt;if(mode==='orbit'&&pts.size===0&&(Math.abs(vx)>.05||Math.abs(vy)>.05)){rotateBy(vx,vy);vx*=.9;vy*=.9;}
  if(mode==='orbit'&&!sel&&idle>6&&A>7&&!reduce){const {u}=camAxes();qCam.premultiply(new THREE.Quaternion().setFromAxisAngle(u,-.025*dt));}
@@ -1140,9 +1302,10 @@ function tick(){const dt=Math.min(clock.getDelta(),.05);clock.dtv=dt;const t=clo
  if(homeAnim>0){const tq=lookQ(V(.15,.42,1),V(0,1,0));qCam.slerp(tq,1-Math.exp(-dt*3));if(qCam.angleTo(tq)<.002)homeAnim=0;}
  // animals
  const night=isNight();
- for(const a of animals){if(a.sp.fly){flyStep(a,dt);continue;}a.timer-=dt;const Ld=a.leader;if(Ld&&!a.baby&&Ld.state==='run'&&a.state!=='run'&&a.state!=='sleep'){a.state='run';a.timer=Ld.timer+.3;a.target=followSpot(a,Ld.target);}
-  if(Ld&&a.baby&&a.state!=='sleep'&&a.state!=='walk'&&Ld.state!=='perch'&&a.p.dot(Ld.p)<Math.cos(.035)){a.state='walk';a.timer=6;a.target=followSpot(a);}
-  if(a.timer<=0||(night&&!a.sp.night&&a.state!=='sleep')||(!night&&a.state==='sleep'&&!a.sp.night))nextState(a);if(a.state==='walk'||a.state==='run'||a.state==='climbto')moveAnimal(a,dt);}
+ evtTick(dt);weatherTick(dt);soundTick(dt,t);
+ for(const a of animals){if(a.sp.fly){flyStep(a,dt);continue;}a.timer-=dt;const Ld=a.leader;if(Ld&&!a.evt&&!a.baby&&Ld.state==='run'&&a.state!=='run'&&a.state!=='sleep'){a.state='run';a.timer=Ld.timer+.3;a.target=followSpot(a,Ld.target);}
+  if(Ld&&!a.evt&&a.baby&&a.state!=='sleep'&&a.state!=='walk'&&Ld.state!=='perch'&&a.p.dot(Ld.p)<Math.cos(.035)){a.state='walk';a.timer=6;a.target=followSpot(a);}
+  if(!a.evt&&(a.timer<=0||(night&&!a.sp.night&&a.state!=='sleep')||(!night&&a.state==='sleep'&&!a.sp.night)))nextState(a);if(a.state==='walk'||a.state==='run'||a.state==='climbto')moveAnimal(a,dt);}
  {const cnv=camera.position.clone().normalize();const thr=mb>.5?.95:A>16?2:R/(R+A)*.97-.02;const shad=A<6||mb>.5;if(shad!==lastShad){animals.forEach(a=>a.meshes.forEach(m=>{m.castShadow=shad;}));lastShad=shad;}
  for(const a of animals){const v=a===sel||a.p.dot(cnv)>thr;a.g.visible=v;if(v)(a.sp.fly?animateFly:animate)(a,dt,t);else a.perchK+=((a.state==='perch'?1:0)-a.perchK)*K6(dt*.5);placeAnimal(a,v);}}
  for(let i=0;i<animals.length;i++){const a=animals[i];if(a.perchK>.05||a.sp.fly)continue;for(let j=i+1;j<animals.length;j++){const b=animals[j];if(b.perchK>.05||b.sp.fly)continue;const d=a.p.dot(b.p);if(d<.9995)continue;const dist=Math.acos(Math.min(1,d))*R,minD=(a.rad+b.rad)*1.15;if(dist<minD&&dist>1e-6){const push=Math.min(minD-dist,dt*.12)/R*.5;_sep.copy(a.p).sub(b.p);_sep.sub(_t2.copy(a.p).multiplyScalar(_sep.dot(a.p))).normalize();const na=a.p.clone().addScaledVector(_sep,push).normalize(),nb=b.p.clone().addScaledVector(_sep,-push).normalize();if(validAt(na,a.sp))a.p.copy(na);if(validAt(nb,b.sp))b.p.copy(nb);a.f.sub(_t2.copy(a.p).multiplyScalar(a.f.dot(a.p))).normalize();b.f.sub(_t2.copy(b.p).multiplyScalar(b.f.dot(b.p))).normalize();}}}
@@ -1164,11 +1327,11 @@ function tick(){const dt=Math.min(clock.getDelta(),.05);clock.dtv=dt;const t=clo
  if(mode==='inspect'){hideT-=dt;if(hideT<=0){updateHide();hideT=.25;}}
  // lights
  const cq=camera.quaternion;const sd=V(.55,.75,.45).applyQuaternion(cq).add(camera.position.clone().normalize().multiplyScalar(.6)).normalize();
- sun.position.copy(sd).multiplyScalar(40);sun.color.copy(env.sun);sun.intensity=env.sunI;hemi.color.copy(env.sky);hemi.groundColor.copy(env.gnd);hemi.intensity=env.hemiI;
- const far=clamp((A-4)/8,0,1)*(1-mb);atmU.o.value=far;atmU.c.value.copy(env.night>.5?env.sky:env.top);stars.material.opacity=env.night*.9*clamp((A-2)/8,0,1);
+ sun.position.copy(sd).multiplyScalar(40);sun.color.copy(env.sun);sun.intensity=env.sunI;hemi.color.copy(env.sky);hemi.groundColor.copy(env.gnd);hemi.intensity=env.hemiI;sun.intensity*=1-.55*rainK;hemi.intensity*=1-.3*rainK;
+ const far=clamp((A-4)/8,0,1)*(1-mb);atmU.o.value=far;atmU.c.value.copy(env.night>.5?env.sky:env.top);const skyV=mode==='jeep'?1:clamp((A-2)/8,0,1);stars.material.opacity=env.night*.9*skyV;consTick(dt,env.night*skyV*(1-rainK*.7));gazeLabel();
  water.material.opacity=.8+Math.sin(t*1.5)*.02;
  clouds.forEach(c=>c.piv.rotateY(c.sp*dt));
- if(frame%5===0){const bg='linear-gradient('+env.top.getStyle()+','+env.bot.getStyle()+')';if(bg!==lastBg){wrap.style.background=bg;lastBg=bg;}
+ if(frame%5===0){const RG=new THREE.Color(0x9AA3B5),tc=env.top.clone().lerp(RG,.55*rainK),bc2=env.bot.clone().lerp(RG,.45*rainK);const bg='linear-gradient('+tc.getStyle()+','+bc2.getStyle()+')';if(bg!==lastBg){wrap.style.background=bg;lastBg=bg;}
   const [pn,ic]=phaseName();if($('clabel').textContent!==pn){$('clabel').textContent=pn;$('cicon').className='ti '+ic;}
   const lv=A>15?0:A>5?1:A>1.6?2:3;lvBtns.forEach((b,i)=>b.classList.toggle('on',mode==='orbit'&&i===lv));}
  // labels
@@ -1176,7 +1339,7 @@ function tick(){const dt=Math.min(clock.getDelta(),.05);clock.dtv=dt;const t=clo
  ZONES.forEach((z,i)=>{const e=zl[i];const fc=z.d.dot(cn);const o=vis*clamp((fc-.3)/.25,0,1);if(o<.02){if(e.style.opacity!=='0')e.style.opacity='0';return;}const lift=z.id==='kili'?3.8:.9;const pp=z.d.clone().multiplyScalar(R+lift).project(camera);const sy=(-pp.y*.5+.5)*hh;e.style.transform='translate('+((pp.x*.5+.5)*w).toFixed(1)+'px,'+((-pp.y*.5+.5)*hh).toFixed(1)+'px) translate(-50%,-50%)';const o2=o*clamp((sy-72)/30,0,1)*clamp((hh-sy-80)/30,0,1);e.style.opacity=o2.toFixed(2);});
  // selection
  if(sel){ring.visible=true;ring.position.copy(sel.p).multiplyScalar(R+sel.h+.012);ring.quaternion.setFromUnitVectors(V(0,0,1),sel.p);const sc=sel.H*sel.sp.scale*sel.bs*1.05;ring.scale.setScalar(sc*(1+Math.sin(t*3)*.06)*1.8);
-  cstate.textContent=(sel.state==='special'||sel.state==='perch'||sel.state==='run')?sel.sp.special:STATE_LABEL[sel.state];cmood.textContent=sel.state==='sleep'?'졸림':sel.state==='eat'?'배부름':sel.state==='run'||sel.state==='special'?'신남':'기분 좋음';
+  cstate.textContent=sel.evtLabel||((sel.state==='special'||sel.state==='perch'||sel.state==='run')?sel.sp.special:STATE_LABEL[sel.state]);if(sel.state!==sel._ls){if(sel.state==='special'&&sel._ls)playCall(sel.sp.id);sel._ls=sel.state;}cmood.textContent=sel.state==='sleep'?'졸림':sel.state==='eat'?'배부름':sel.state==='run'||sel.state==='special'?'신남':'기분 좋음';
   const key=SKEY[sel.state],f=save.found[sel.sp.id];
   if(!f[key]){sel.obsKey=sel.obsKey===key?key:(sel.obsT=0,key);sel.obsT=(sel.obsT||0)+dt;const pr=clamp(sel.obsT/2.5,0,1);obsBar.style.width=(pr*100).toFixed(0)+'%';obsT.textContent='미션 '+f.filter(Boolean).length+' / 5 · 새 행동 관찰 중…';renderMis(key,true);
    if(pr>=1){f[key]=true;save.hearts+=10;setHearts();persist();const nm=key===4?sel.sp.special:(sel.sp.beh||BEH)[key];toast('새 행동 발견: '+sel.sp.name+' · '+nm+'  하트 +10');sel.obsT=0;checkClear(sel.sp.id);}}
