@@ -109,7 +109,7 @@ button{font:inherit;color:inherit}
 .cb.p{background:var(--coral);color:#fff;border-color:transparent}
 .x{margin-left:auto;border:0;background:transparent;font-size:22px;cursor:pointer;width:40px;height:40px;border-radius:10px;color:var(--soft)}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9;transition:opacity .5s}
-#toast{position:absolute;left:50%;top:76px;transform:translate(-50%,-20px);padding:10px 16px;opacity:0;z-index:10;transition:all .3s;font-size:15px;text-align:center;max-width:calc(100% - 24px)}
+#toast{position:absolute;left:50%;top:76px;transform:translate(-50%,-20px);padding:7px 14px;opacity:0;z-index:10;transition:all .3s;font-size:14px;line-height:1.35;text-align:center;width:max-content;max-width:calc(100vw - 24px);border-radius:999px}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #dex{position:absolute;inset:0;display:grid;place-items:center;background:rgba(74,68,88,.28);z-index:12;opacity:0;pointer-events:none;transition:opacity .25s;padding:16px}
 #dex.on{opacity:1;pointer-events:auto}
@@ -155,6 +155,8 @@ button.dc:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(74,68,88,.
   body:has(#card.on) #tools{opacity:0;pointer-events:none}
   #tools{transition:opacity .2s}
   body:has(#jcam.on) #toast{top:120px}
+  #toast{font-size:13px;padding:6px 12px;top:70px}
+  body:has(#jcam.on) #toast{top:124px}
   body:has(#toast.on) #hint{opacity:0}
   #jcam{bottom:auto;top:66px}
 }
@@ -1119,11 +1121,15 @@ function updateHide(){const on=mode==='inspect'&&insp;const T=on?inspTarget():nu
    if(tr&&(x*tr.x+y*tr.y+z*tr.z)/l>.99999)continue;const ux=x/l*.35,uy=y/l*.35,uz=z/l*.35;
    if(d2<r*r||segD2(x,y,z,T.pos,cam)<.07||segD2(x+ux,y+uy,z+uz,T.pos,cam)<.09)nh.add(i);}
   let ch=false;ud.hid.forEach(i=>{if(!nh.has(i)){arr.set(o.subarray(i*16,i*16+16),i*16);ch=true;}});nh.forEach(i=>{if(!ud.hid.has(i)){arr.set(ZM,i*16);ch=true;}});ud.hid=nh;if(ch)m.instanceMatrix.needsUpdate=true;});}
+let aimNdc=.44,aimDist=1;
 function inspectPose(dt){const T=inspTarget(),up=T.p;iRef.sub(up.clone().multiplyScalar(iRef.dot(up)));if(iRef.lengthSq()<1e-8)frontRef();iRef.normalize();
  if(idle>4&&!reduce&&pts.size===0)iRef.applyAxisAngle(up,dt*.28);
- const dir=iRef.clone().multiplyScalar(Math.cos(iPitch)).addScaledVector(up,Math.sin(iPitch));const pos=T.pos.clone().addScaledVector(dir,iDist);
+ const Hc=cv.clientHeight||innerHeight,topY=$('top').getBoundingClientRect().bottom+8;let botY=Hc-12;if(card.classList.contains('on')){const cr=card.getBoundingClientRect();botY=Math.min(botY,cr.top-8);}
+ const free=Math.max(60,botY-topY),yf=clamp((topY+topY+free)/2/Hc,.2,.6),ndcT=1-2*yf;aimNdc+=(ndcT-aimNdc)*(1-Math.exp(-dt*2.5));
+ const dmT=clamp(Hc*.62/free,1,1.7);aimDist+=(dmT-aimDist)*(1-Math.exp(-dt*2.5));
+ const dir=iRef.clone().multiplyScalar(Math.cos(iPitch)).addScaledVector(up,Math.sin(iPitch));const pos=T.pos.clone().addScaledVector(dir,iDist*aimDist);
  const pl=pos.length(),pn=pos.clone().divideScalar(pl),gh=R+Math.max(WATER,groundH(pn.x,pn.y,pn.z))+.05;if(pl<gh)pos.multiplyScalar(gh/pl);
- rig.position.copy(pos);rig.up.copy(up);rig.lookAt(T.pos.clone().addScaledVector(up,-iDist*.16));pos3.copy(pos);q3.copy(rig.quaternion);
+ rig.position.copy(pos);rig.up.copy(up);rig.lookAt(T.pos);rig.rotateX(-Math.atan(aimNdc*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))));pos3.copy(pos);q3.copy(rig.quaternion);
  const {n}=camAxes();qCam.premultiply(new THREE.Quaternion().slerp(new THREE.Quaternion().setFromUnitVectors(n,up),1-Math.exp(-dt*3))).normalize();}
 function tick(){const dt=Math.min(clock.getDelta(),.05);clock.dtv=dt;const t=clock.elapsedTime;frame++;
  dayT=(dayT+dt*SPEEDS[speedI][0]/600)%1;envAt(dayT);
