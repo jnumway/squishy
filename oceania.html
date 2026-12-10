@@ -196,7 +196,10 @@ body.uw #fui,body.uw #gauge,body.uw #joy,body.uw #spd,body.uw #bhud [data-v]{dis
 #cmp{cursor:pointer;border-radius:50%}#cmp:focus:not(:focus-visible){outline:none}#evp{white-space:nowrap;max-width:calc(100% - 24px)}#evp span{overflow:hidden;text-overflow:ellipsis}#nav.mmoff #mm{display:none}
 @media (max-width:640px){
  #bMenu{display:block}#bSnd,#bKey,#speed{display:none!important}#clock #clabel{display:inline!important}
- body.boat #brand{display:none}body.boat #nav{top:12px}body.boat #bhud{top:60px}
+ body.boat #brand{display:none}body.boat #nav{top:12px}body.boat #bhud{top:60px}body.boat #clock{position:absolute;left:140px;top:0}
+ #brand{order:0;height:44px;box-sizing:border-box;display:flex;align-items:center}#clock{order:1}#top .sp{order:2}#hearts{order:3}#bMenu{order:4}
+ #top .pill{height:44px;box-sizing:border-box;padding-top:0;padding-bottom:0;align-items:center}#bMenu{display:flex;align-items:center;justify-content:center;min-width:44px}}
+@media (max-width:370px){body.boat #clock #clabel{display:none!important}
  #evc,#evp{top:146px}body.boat #toast{top:190px}
 }
 .ic-chest{width:1.15em;height:1.15em;display:block;flex:none}#bhud .bNet .ic-chest{width:21px;height:21px}.tb .ic-chest{width:20px;height:20px}
