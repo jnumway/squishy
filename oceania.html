@@ -16,7 +16,7 @@
    LAYOUT: 전면 캔버스 위 귀퉁이 패널, 배를 타면 왼쪽 위 길잡이, 오른쪽 아래 속도, 왼쪽 아래 조종대 */
 :root{color-scheme:light dark;--ink:#4A4458;--soft:#7A7389;--panel:rgba(255,252,247,.88);--line:rgba(74,68,88,.12);--coral:#F08A7E;--coral-d:#B4554B;--mint:#9FD3C7;--sea:#4F86B8;--heart:#F27A93}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;overflow:hidden;background:#D6ECF3;color:var(--ink);font:16px/1.5 "Gowun Dodum",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#D6ECF3;color:var(--ink);font:16px/1.5 "Gowun Dodum",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}body{position:fixed;inset:0;width:100%}#scene,#joy,#fJoy,#spd,#fui button,#tools,#levels,#bhud,#vBtn,#uwbar{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 button{font:inherit;color:inherit}
 .jua{font-family:"Jua","Gowun Dodum",sans-serif;font-weight:400}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -205,7 +205,7 @@ body.uw #fui,body.uw #gauge,body.uw #spd,body.uw #bhud [data-v]{display:none!imp
 #mSnd .mchev{margin-left:auto;font-size:16px}#mSndS{margin-left:auto;font-size:12px;color:var(--soft)}#mSndS:empty{display:none}#mSndS+.mchev{margin-left:4px}
 #mSndP .mh{display:flex;align-items:center;gap:4px;padding:2px 6px 8px 2px;border-bottom:1px solid #EDE6DA;margin-bottom:2px}#mSndP .mh b{font-size:16px;font-weight:400;color:var(--ink)}
 #menuP #mBack{border:0;background:none;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:10px;cursor:pointer;padding:0}#mBack i{font-size:18px}
-#menuP #mMute,#mTip .tsw,#mReel .tsw{margin-left:auto;width:44px;height:26px;border-radius:999px;border:0;background:#D9D2C7;position:relative;cursor:pointer;padding:0;flex:none;transition:background .2s}#mMute::after,#mTip .tsw::after,#mReel .tsw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .2s}#menuP #mMute[aria-checked="true"],#mTip[aria-checked="true"] .tsw,#mReel[aria-checked="true"] .tsw{background:var(--coral)}#mMute[aria-checked="true"]::after,#mTip[aria-checked="true"] .tsw::after,#mReel[aria-checked="true"] .tsw::after{left:21px}#mTip,#mReel{width:100%}#fJoy{position:relative;width:124px;height:124px;border-radius:50%;flex:none;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:rgba(255,252,247,.55);border:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}#fJoy[hidden]{display:none}#fJoy::before{content:"";position:absolute;left:50%;top:10px;bottom:10px;width:2px;margin-left:-1px;background:var(--line);pointer-events:none}#fJoy.reel::before{display:none}#fJoy .jtr{position:absolute;left:50%;top:24px;width:2px;margin-left:-1px;height:0;background:#E8566A;opacity:.8;pointer-events:none}#fJoy .jk.jump{transition:transform .2s cubic-bezier(.3,1.6,.5,1)}#fJoy .jl{position:absolute;display:flex;align-items:center;gap:1px;font-size:11px;line-height:1;color:#6A7488;pointer-events:none;transition:color .15s,opacity .2s}#fJoy .jl i{font-size:14px}#fJoy .jl.on{color:#C4554A}#fJoy .ju{left:50%;top:9px;transform:translateX(-50%);flex-direction:column}#fJoy .jd{left:50%;bottom:9px;transform:translateX(-50%);flex-direction:column}#fJoy .jl span{white-space:nowrap}#fJoy .jlf{left:7px;top:50%;transform:translateY(-50%)}#fJoy .jrt{right:7px;top:50%;transform:translateY(-50%)}#fJoy .jsp{position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#A9CFE6;box-shadow:0 0 0 3px rgba(255,255,255,.7);display:none}#fJoy .jk{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--coral);box-shadow:0 2px 8px rgba(74,68,88,.25);pointer-events:none;display:grid;place-items:center;color:#fff;font-size:20px;z-index:2}#fJoy.bite .jk{background:#E8566A}#fJoy .jk i.jdot{display:block;width:12px;height:12px;border-radius:50%;background:#fff;opacity:.92}#fJoy.reel .jsp{display:block}#fReel{position:relative;width:124px;height:124px;border-radius:50%;flex:none;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:rgba(255,252,247,.55);border:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}#fReel .sp{position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#A9CFE6;box-shadow:0 0 0 3px rgba(255,255,255,.7);transition:width .2s,height .2s,margin .2s}#fReel .rk{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--coral);box-shadow:0 2px 8px rgba(74,68,88,.25);pointer-events:none}body.notips #hint{display:none}
+#menuP #mMute,#mTip .tsw,#mReel .tsw{margin-left:auto;width:44px;height:26px;border-radius:999px;border:0;background:#D9D2C7;position:relative;cursor:pointer;padding:0;flex:none;transition:background .2s}#mMute::after,#mTip .tsw::after,#mReel .tsw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .2s}#menuP #mMute[aria-checked="true"],#mTip[aria-checked="true"] .tsw,#mReel[aria-checked="true"] .tsw{background:var(--coral)}#mMute[aria-checked="true"]::after,#mTip[aria-checked="true"] .tsw::after,#mReel[aria-checked="true"] .tsw::after{left:21px}#mTip,#mReel{width:100%}#fJoy{position:relative;width:124px;height:124px;border-radius:50%;flex:none;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:rgba(255,252,247,.55);border:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}#fJoy[hidden]{display:none}#fJoy::before{content:"";position:absolute;left:50%;top:14px;bottom:37px;width:2px;margin-left:-1px;background:var(--line);pointer-events:none}#fJoy::after{content:"";position:absolute;left:50%;top:101px;bottom:14px;width:2px;margin-left:-1px;background:var(--line);pointer-events:none}#fJoy.reel::before,#fJoy.reel::after{display:none}#fJoy .jtr{position:absolute;left:50%;top:14px;width:2px;margin-left:-1px;height:0;background:#E8566A;opacity:.8;pointer-events:none}#fJoy .jk.jump{transition:transform .2s cubic-bezier(.3,1.6,.5,1)}#fJoy .jl{position:absolute;display:flex;align-items:center;gap:1px;font-size:11px;line-height:1;color:#6A7488;pointer-events:none;transition:color .15s,opacity .2s}#fJoy .jl i{font-size:14px}#fJoy .jl.on{color:#C4554A}#fJoy .ju{left:50%;top:9px;transform:translateX(-50%);flex-direction:column}#fJoy .jd{left:50%;bottom:9px;transform:translateX(-50%);flex-direction:column}#fJoy .jl span{white-space:nowrap}#fJoy .jlf{left:7px;top:50%;transform:translateY(-50%)}#fJoy .jrt{right:7px;top:50%;transform:translateY(-50%)}#fJoy .jsp{position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#A9CFE6;box-shadow:0 0 0 3px rgba(255,255,255,.7);display:none}#fJoy .jk{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--coral);box-shadow:0 2px 8px rgba(74,68,88,.25);pointer-events:none;display:grid;place-items:center;color:#fff;font-size:20px;z-index:2}#fJoy.bite .jk{background:#E8566A}#fJoy .jk i.jdot{display:block;width:12px;height:12px;border-radius:50%;background:#fff;opacity:.92}#fJoy.reel .jsp{display:block}#fReel{position:relative;width:124px;height:124px;border-radius:50%;flex:none;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:rgba(255,252,247,.55);border:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}#fReel .sp{position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#A9CFE6;box-shadow:0 0 0 3px rgba(255,255,255,.7);transition:width .2s,height .2s,margin .2s}#fReel .rk{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--coral);box-shadow:0 2px 8px rgba(74,68,88,.25);pointer-events:none}body.notips #hint{display:none}
 #mSndP .vol{display:flex;flex-direction:column;gap:4px;padding:8px 10px 6px;transition:opacity .2s}#mSndP .vol .t{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink)}#mSndP .vol .t i{font-size:18px}#mSndP .vol em{margin-left:auto;font-style:normal;font-size:12px;color:var(--soft)}
 #mSndP.off .vol{opacity:.4}
 #mSndP input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:24px;margin:0;background:transparent;cursor:pointer;--p:100%}
@@ -1528,6 +1528,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyM'&&!e.repeat&&!e.ctrlKey&&!e.met
 function tipsUI(){const on=save.tips!==false;$('mTip').setAttribute('aria-checked',String(on));document.body.classList.toggle('notips',!on);}
 function tip(m,ms){if(save.tips!==false)toast(m,ms);}
 $('mTip').addEventListener('click',e=>{e.stopPropagation();save.tips=save.tips===false;persist();tipsUI();});tipsUI();
+if(typeof save.reel!=='boolean')save.reel=true;
 function reelUI(){$('mReel').setAttribute('aria-checked',String(save.reel===true));document.body.classList.toggle('reelm',save.reel===true);}$('mReel').addEventListener('click',e=>{e.stopPropagation();save.reel=save.reel!==true;persist();reelUI();fUI();});reelUI();
 $('mKey').addEventListener('click',e=>{e.stopPropagation();setMenu(false);setKeyp(true);});
 document.addEventListener('pointerdown',e=>{if(!$('menuP').hidden&&!$('menuP').contains(e.target)&&!$('bMenu').contains(e.target))setMenu(false);});
@@ -1851,17 +1852,18 @@ function rodKit(THREE, mt){
   // cylinder along +x from x0 to x1
   const cx=(x0,x1,r0,r1,s,c)=>{const m=mk(new THREE.CylinderGeometry(r1,r0,x1-x0,s,Math.max(1,Math.ceil((x1-x0)/.06))),c);m.rotation.z=-Math.PI/2;m.position.set((x0+x1)/2,0,0);return m;};
   const at=(m,x,y,z)=>{m.position.set(x,y,z);return m;};
+  let TH=1;const bx=(x0,x1,r0,r1,s,c)=>cx(x0,x1,r0*TH,r1*TH,s,c);
   // line guide hanging below blank (y-) : ring + stem, at x with blank radius br and ring radius rr
   const guide=(P,x,br,rr,ringC,wrapC)=>{
-    const h=rr*1.15+.006;
+    br*=TH;const h=rr*1.15+.006;
     const st=mk(new THREE.CylinderGeometry(.0035,.005,h,4),ringC);st.position.set(x,-br-h/2+.002,0);P.add(st);
     const ring=mk(new THREE.TorusGeometry(rr,Math.max(.0035,rr*.16),4,10),ringC);ring.rotation.y=Math.PI/2;ring.position.set(x,-br-h-rr+.004,0);P.add(ring);
     if(wrapC)P.add(cx(x-.018,x+.018,br+.0025,br+.0025,6,wrapC));
   };
   const old=(G,T)=>{
-    G.add(cx(0,1.3,.032,.022,5,0xC4A48C));
+    G.add(bx(0,1.3,.032,.022,5,0xC4A48C));
     const reel=mk(new THREE.CylinderGeometry(.06,.06,.06,8),0x5E5873);reel.rotation.x=Math.PI/2;reel.position.set(.32,-.08,0);G.add(reel);
-    T.add(cx(0,1.1,.02,.01,4,0xF08A7E));
+    T.add(bx(0,1.1,.02,.01,4,0xF08A7E));
   };
   // spinning reel hanging under the seat
   const spinReel=(G,x,body,spool,acc)=>{
@@ -1882,11 +1884,11 @@ function rodKit(THREE, mt){
     G.add(cx(.28,.31,.036,.036,8,0x8E84AE));G.add(cx(.41,.44,.036,.036,8,0x8E84AE)); // hoods
     G.add(cx(.44,.6,.035,.03,8,0xDDB48C));                 // fore cork
     G.add(cx(.6,.62,.028,.026,8,0xF08A7E));                // winding check
-    G.add(cx(.62,1.3,.024,.016,6,0xF6ECDF));               // blank
+    G.add(bx(.62,1.3,.024,.016,6,0xF6ECDF));               // blank
     spinReel(G,.36,0xA79CC4,0xFFFFFF,0xF08A7E);
     guide(G,.86,.021,.04,0xC9C3D6,0xF08A7E);guide(G,1.16,.018,.028,0xC9C3D6,0xF08A7E);
-    T.add(cx(0,1.1,.016,.0065,6,0xF6ECDF));
-    T.add(cx(.75,1.1,.0095,.0065,6,0xF08A7E));            // coral tip section
+    T.add(bx(0,1.1,.016,.0065,6,0xF6ECDF));
+    T.add(bx(.75,1.1,.0095,.0065,6,0xF08A7E));            // coral tip section
     guide(T,.32,.013,.02,0xC9C3D6,0xF08A7E);guide(T,.66,.0105,.015,0xC9C3D6,0xF08A7E);
     const tt=mk(new THREE.TorusGeometry(.011,.0035,4,8),0xC9C3D6);tt.rotation.y=Math.PI/2;tt.position.set(1.1,-.012,0);T.add(tt); // tip-top
   };
@@ -1895,15 +1897,15 @@ function rodKit(THREE, mt){
     G.add(cx(-.015,0,.034,.036,7,0xB98E6A));
     G.add(cx(0,.42,.04,.038,7,0xE7C9A0));
     for(let i=0;i<5;i++)G.add(cx(.03+i*.08,.045+i*.08,.042,.042,7,0xC9A27C)); // grip wraps
-    G.add(cx(.42,1.3,.03,.019,6,0xD8CF96));
-    [.62,.84,1.06,1.28].forEach((x,i)=>G.add(cx(x-.012,x+.012,.031-i*.003,.031-i*.003,6,0xBFB477)));
+    G.add(bx(.42,1.3,.03,.019,6,0xD8CF96));
+    [.62,.84,1.06,1.28].forEach((x,i)=>G.add(bx(x-.012,x+.012,.031-i*.003,.031-i*.003,6,0xBFB477)));
     const rl=mk(new THREE.CylinderGeometry(.065,.065,.035,10),0xA9CBB7);rl.rotation.x=Math.PI/2;rl.position.set(.24,-.1,0);G.add(rl);
     G.add(at(mk(new THREE.BoxGeometry(.03,.05,.014),0x8DB39E),.24,-.05,0));
     const hb=mk(new THREE.CylinderGeometry(.03,.03,.04,8),0xF6ECDF);hb.rotation.x=Math.PI/2;hb.position.set(.24,-.1,0);G.add(hb);
     const kn=mk(new THREE.CylinderGeometry(.01,.01,.03,6),0xF08A7E);kn.rotation.x=Math.PI/2;kn.position.set(.27,-.075,.03);G.add(kn);
     guide(G,.95,.025,.03,0xBFB477,null);
-    T.add(cx(0,1.1,.019,.008,6,0xD8CF96));
-    [.3,.62,.9].forEach((x,i)=>T.add(cx(x-.01,x+.01,.018-i*.003,.018-i*.003,6,0xBFB477)));
+    T.add(bx(0,1.1,.019,.008,6,0xD8CF96));
+    [.3,.62,.9].forEach((x,i)=>T.add(bx(x-.01,x+.01,.018-i*.003,.018-i*.003,6,0xBFB477)));
     guide(T,.45,.015,.02,0xBFB477,null);
     T.add(at(mk(new THREE.SphereGeometry(.012,6,4),0xF08A7E),1.1,0,0));
   };
@@ -1913,23 +1915,27 @@ function rodKit(THREE, mt){
     G.add(cx(0,.3,.036,.034,8,0xFBF7F2));
     G.add(cx(.3,.44,.029,.029,8,0x9FD3C1));
     G.add(cx(.44,.58,.032,.026,8,0xFBF7F2));
-    G.add(cx(.58,1.3,.022,.015,6,0xF5A99B));
+    G.add(bx(.58,1.3,.022,.015,6,0xF5A99B));
     spinReel(G,.37,0xFBF7F2,0x9FD3C1,0x7FB2D9);
     guide(G,.95,.019,.034,0xFBF7F2,0x7FB2D9);
-    T.add(cx(0,1.1,.015,.006,6,0xF5A99B));
+    T.add(bx(0,1.1,.015,.006,6,0xF5A99B));
     guide(T,.45,.012,.02,0xFBF7F2,0x7FB2D9);
     const tt=mk(new THREE.TorusGeometry(.01,.0032,4,8),0xFBF7F2);tt.rotation.y=Math.PI/2;tt.position.set(1.1,-.011,0);T.add(tt);
   };
-  return {old,A,B,C:Cc};
+  return {old,A,B,C:Cc,th:v=>{TH=v;}};
 }
 
 if(!Array.isArray(save.rods))save.rods=['basic'];if(!save.rodId||!save.rods.includes(save.rodId))save.rodId='basic';
 const RODS=[{id:'basic',n:'기본 낚싯대',p:0,d:'처음부터 가지고 있는 낚싯대예요'},{id:'bamboo',n:'대나무 낚싯대',p:80,d:'입질이 왔을 때 챔질할 시간이 조금 더 길어요'},{id:'classic',n:'파스텔 클래식 낚싯대',p:150,d:'줄이 빨간 칸에서 조금 더 오래 버텨요'},{id:'modern',n:'모던 낚싯대',p:250,d:'조금 더 멀리 던질 수 있어요'}];
 const ROD_KIT=rodKit(THREE,mt),ROD_FN={basic:'old',bamboo:'B',classic:'A',modern:'C'};
-function rodBuild(G,T,id){ROD_KIT[ROD_FN[id]||'old'](G,T);}
+const ROD_TH={basic:.9,bamboo:.8,classic:.7,modern:.7};
+function rodBuild(G,T,id){ROD_KIT.th(ROD_TH[id]||1);ROD_KIT[ROD_FN[id]||'old'](G,T);ROD_KIT.th(1);}
+const RODF={bamboo:{sc:1.35,k:65,c:4.2,x0:.45,imp:1.25},classic:{sc:1,k:120,c:9,x0:.55,imp:1},modern:{sc:.62,k:230,c:15,x0:.7,imp:1.15}};
 const ROD={mesh:null,P0:null,X0:.55,LEN:1.85,N:40,CX:new Float32Array(41),CY:new Float32Array(41),CA:new Float32Array(41),a:.4,av:0,b:0,bv:0,pp:''};
 rodTipG.remove(rodEnd);rodG.add(rodEnd);rodEnd.position.set(2.4,0,0);
-function applyRod(){[...rodG.children].forEach(c=>{if(c!==rodTipG&&c!==rodEnd)rodG.remove(c);});[...rodTipG.children].forEach(c=>rodTipG.remove(c));
+function applyRod(){[...rodG.children].forEach(c=>{if(c!==rodTipG&&c!==rodEnd)rodG.remove(c);});[...rodTipG.children].forEach(c=>{if(c!==rodEnd)rodTipG.remove(c);});
+ if(save.rodId==='basic'){if(ROD.mesh){ROD.mesh.geometry.dispose();ROD.mesh=null;}rodTipG.rotation.z=0;rodTipG.add(rodEnd);rodEnd.position.set(1.1,0,0);rodBuild(rodG,rodTipG,'basic');return;}
+ rodTipG.rotation.z=0;rodG.add(rodEnd);{const f=RODF[save.rodId]||RODF.classic;ROD.X0=f.x0;ROD.LEN=2.4-f.x0;}
  const G=new THREE.Group(),T=new THREE.Group();T.position.set(1.3,0,0);G.add(T);rodBuild(G,T,save.rodId);G.updateMatrixWorld(true);
  const pos=[],col=[],v=V(0,0,0);G.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.index?o.geometry.toNonIndexed():o.geometry,p=g.attributes.position,c=o.material.color;for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);pos.push(v.x,v.y,v.z);col.push(c.r,c.g,c.b);}});
  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(col),3));geo.computeVertexNormals();
@@ -2027,11 +2033,12 @@ function fishTick(dt,t){if(!FG.on){if(frame%6===0)fUI();return;}
  {const dir=aimDir(_t2);bm.getWorldQuaternion(_rq).invert();const ld=dir.applyQuaternion(_rq);const tg=Math.atan2(-ld.z,ld.x);let dA=wrapA(tg-rodP.rotation.y);rodP.rotation.y+=dA*(1-Math.exp(-dt*10));}
 bm.updateMatrixWorld(true);rodEnd.getWorldPosition(_tip);guideTick(canAim,ph==='aim'?FG.pw:(FG.lastPw===undefined?.5:FG.lastPw),t);
  // rod bend
- {const R=ROD,tn=FG.tens||0;if(ph!==R.pp){if(ph==='fly'){R.av-=5;R.bv+=8;}else if(ph==='fight'&&R.pp==='bite'){R.av+=6;R.bv-=6;}R.pp=ph;}
+ if(save.rodId==='basic'){const bend=ph==='fight'?-.15-FG.tens*.55+Math.sin(t*14)*.03*FG.surge:ph==='aim'?.25*FG.pw:ph==='bite'?-.25:0;rodTipG.rotation.z+=(bend-rodTipG.rotation.z)*(1-Math.exp(-dt*10));rodG.rotation.z+=((ph==='aim'?.85:ph==='fight'?.3:.4)-rodG.rotation.z)*(1-Math.exp(-dt*8));ROD.pp=ph;ROD.a=rodG.rotation.z;ROD.av=0;ROD.b=0;ROD.bv=0;}
+ else {const R=ROD,tn=FG.tens||0,F=RODF[save.rodId]||RODF.classic;if(ph!==R.pp){if(ph==='fly'){R.av-=5;R.bv+=8*F.imp*F.sc;}else if(ph==='fight'&&R.pp==='bite'){R.av+=6;R.bv-=6*F.imp*F.sc;}R.pp=ph;}
   let at=.4,bt=0;if(ph==='aim'){at=.45+.5*FG.pw+Math.sin(t*30)*.006*FG.pw;bt=.16*FG.pw;}else if(ph==='fly'){at=.2;bt=-.05;}else if(ph==='wait'){at=.32+Math.sin(t*1.6)*.01;bt=-.06+Math.sin(t*1.6)*.02;}
   else if(ph==='bite'){const k=Math.max(0,Math.sin(t*9));at=.3;bt=-.12-.45*k*k*(.6+.4*Math.sin(t*2.7));}else if(ph==='fight'){at=.55-tn*.12+Math.sin(t*3.3)*.02;bt=-.25-tn*1.05+Math.sin(t*17)*.04*tn*(FG.surge?1.6:1);}
-  let rem=Math.min(dt,.1);while(rem>1e-4){const h=Math.min(rem,1/60);rem-=h;R.av+=((at-R.a)*55-R.av*8)*h;R.a+=R.av*h;R.bv+=((bt-R.b)*120-R.bv*9)*h;R.b+=R.bv*h;}
-  R.b=clamp(R.b,-1.6,.8);rodG.rotation.z=R.a;if(rodG.visible)rodBendTo(R.b);}
+  bt*=F.sc;let rem=Math.min(dt,.1);while(rem>1e-4){const h=Math.min(rem,1/120);rem-=h;R.av+=((at-R.a)*55-R.av*8)*h;R.a+=R.av*h;R.bv+=((bt-R.b)*F.k-R.bv*F.c)*h;R.b+=R.bv*h;}
+  R.b=clamp(R.b,-2,.9);rodG.rotation.z=R.a;if(rodG.visible)rodBendTo(R.b);}
  const bobAt=(q,dy)=>{bob.visible=true;bob.position.copy(q).multiplyScalar(R+WATER+waveAt(q)+dy);bob.quaternion.setFromUnitVectors(UPY,q);};
  if(ph==='aim'){if(!FG.sling)FG.pw+=FG.pwD*dt*.85;if(FG.pw>1){FG.pw=1;FG.pwD=-1;}if(FG.pw<0){FG.pw=0;FG.pwD=1;}$('fmFill').style.width=(FG.pw*100).toFixed(1)+'%';bob.visible=false;fline.visible=false;}
  else if(ph==='fly'){FG.t+=dt;const dur=.45+FG.dist*.12,u=Math.min(1,FG.t/dur);_end.copy(FG.q).multiplyScalar(R+WATER+waveAt(FG.q));_t2.lerpVectors(_tip,_end,u);_t2.addScaledVector(bP,Math.sin(u*Math.PI)*(.25+FG.dist*.12));bob.visible=true;bob.position.copy(_t2);bob.quaternion.setFromUnitVectors(UPY,bP);
@@ -2122,7 +2129,7 @@ function fishCam(){const p=bP,side=_fs.copy(bF).cross(p).normalize();const ph=FG
   if(ph==='ready'||ph==='aim')FG.rot=Math.abs(kx)>.25?Math.max(-1,Math.min(1,kx*1.2)):0;
   if(ph==='ready'&&ky>.2){fishDown();FG.sling=true;}
   if(FG.ph==='aim'&&FG.sling)FG.pw=Math.max(0,Math.min(1,(ky-.2)/.75));
-  else if(ph==='bite'){tr.style.height=Math.max(0,dy+M)+'px';if(ky>.92){tr.style.height='0px';hook(Math.PI/2);}}
+  else if(ph==='bite'){tr.style.height=Math.max(0,(dy+M)*94/76)+'px';if(ky>.92){tr.style.height='0px';hook(Math.PI/2);}}
   else if(ph==='wait'&&ky>.6&&dPh==='wait'&&performance.now()-wSince>500){fishDown();kx=ky=0;knob(0,0);lit();pid=null;}
   else if(ph==='fight')FG.hold=ky>.5;};
  j.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();pid=e.pointerId;try{j.setPointerCapture(pid);}catch(_){}audioInit();const r=j.getBoundingClientRect();ox=r.left+r.width/2;oy=r.top+r.height/2;t0=performance.now();mvx=0;last=Math.atan2(e.clientY-oy,e.clientX-ox);kn.classList.remove('jump');dPh=FG.ph;if(!reelMode())mv(e);});
@@ -2773,6 +2780,7 @@ function tick(){const dt=Math.min(clock.getDelta(),.05);clock.dtv=dt;const t=clo
  renderer.render(scene,camera);requestAnimationFrame(tick);}
 setTimeout(()=>$('loading').classList.add('off'),300);
 setTimeout(()=>$('hint').classList.add('off'),16000);
+{const stop=e=>{if(e.cancelable)e.preventDefault();};['joy','fJoy'].forEach(id=>{const el=document.getElementById(id);if(!el)return;el.addEventListener('touchstart',stop,{passive:false});el.addEventListener('touchmove',stop,{passive:false});});['scene','spd'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('touchmove',stop,{passive:false});});}
 window.__oc={propNear,PROPH,get PRm(){return PR;},medOK,BOATS,boatDmg,applyBoat,repairPort,useKit,boatBuy,boatRide,boatSell,get towT(){return towT;},UW,uwSet,shopBuy,SHOP,breakIce,WX,EV,EVD,evStart,evEnd,wxPick,get SPEC(){return SPECIES;},PORTS,openNet,closeDex,fishStow,netSell,netRelease,get curPort(){return curPort;},GD,fishCamT,FISH,bFish,FG,fishStart,fishEnd,fishDown,fishUp,rollFish,get dayT(){return dayT;},set dayT(v){dayT=v;},SPECIES,setState,animals,select,deselect,openDex,get save(){return save;},enterBoat,exitBoat,setLevel,setView,get bP(){return bP;},get bF(){return bF;},get bV(){return bV;},keys,get mode(){return mode;}};
 requestAnimationFrame(tick);
 }
